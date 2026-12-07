@@ -3,18 +3,18 @@ import { useApp } from '../context/AppContext'
 
 const API = (import.meta.env.VITE_API_URL || '').replace(/\/api\/?$/, '')
 
-const BD = 'rgba(28,26,23,0.1)'
+const BD = 'rgba(40,3,15,0.1)'
 
 const INPUT_STYLE = {
   width: '100%', padding: '10px 13px', borderRadius: 10,
-  fontFamily: '"DM Sans", sans-serif', fontSize: 13, color: 'var(--ink)',
+  fontFamily: '"General Sans", sans-serif', fontSize: 13, color: 'var(--ink)',
   outline: 'none', background: 'rgba(253,249,243,0.95)',
   border: `1.5px solid ${BD}`,
   transition: 'border-color 0.18s', boxSizing: 'border-box',
 }
 const LABEL_STYLE = {
   fontSize: 10, textTransform: 'uppercase', letterSpacing: '1.2px',
-  fontWeight: 600, color: 'var(--ink-muted)', fontFamily: '"DM Sans", sans-serif',
+  fontWeight: 600, color: 'var(--ink-muted)', fontFamily: '"General Sans", sans-serif',
   marginBottom: 6, display: 'block',
 }
 
@@ -77,8 +77,8 @@ function TypeaheadTagSelect({ options, selected, onChange, placeholder }) {
               key={s}
               style={{
                 display: 'inline-flex', alignItems: 'center', gap: 5,
-                padding: '4px 10px', borderRadius: 100, fontSize: 12,
-                fontFamily: '"DM Sans", sans-serif',
+                padding: '4px 10px', borderRadius: 6, fontSize: 12,
+                fontFamily: '"General Sans", sans-serif',
                 background: 'var(--tc)', color: '#fff',
                 border: '1.5px solid var(--tc)',
               }}
@@ -104,7 +104,7 @@ function TypeaheadTagSelect({ options, selected, onChange, placeholder }) {
         type="text"
         value={query}
         onChange={e => { setQuery(e.target.value); setOpen(true) }}
-        onFocus={e => { setOpen(true); e.target.style.borderColor = 'rgba(196,99,58,0.45)' }}
+        onFocus={e => { setOpen(true); e.target.style.borderColor = 'rgba(40,3,15,0.45)' }}
         onBlur={e => { e.target.style.borderColor = BD; setTimeout(() => setOpen(false), 150) }}
         onKeyDown={handleKeyDown}
         placeholder={placeholder || 'Type to search…'}
@@ -115,8 +115,8 @@ function TypeaheadTagSelect({ options, selected, onChange, placeholder }) {
         <div style={{
           position: 'absolute', top: 'calc(100% + 4px)', left: 0, right: 0, zIndex: 50,
           background: 'var(--paper)', borderRadius: 10,
-          border: `1.5px solid rgba(196,99,58,0.3)`,
-          boxShadow: '0 8px 24px rgba(28,26,23,0.1)',
+          border: `1.5px solid rgba(40,3,15,0.3)`,
+          boxShadow: '0 8px 24px rgba(40,3,15,0.1)',
           overflow: 'hidden',
           maxHeight: 220, overflowY: 'auto',
         }}>
@@ -125,12 +125,12 @@ function TypeaheadTagSelect({ options, selected, onChange, placeholder }) {
               key={s}
               onMouseDown={() => add(s)}
               style={{
-                padding: '9px 13px', fontSize: 13, fontFamily: '"DM Sans", sans-serif',
+                padding: '9px 13px', fontSize: 13, fontFamily: '"General Sans", sans-serif',
                 color: 'var(--ink)', cursor: 'pointer',
-                borderBottom: `0.5px solid rgba(28,26,23,0.05)`,
+                borderBottom: `0.5px solid rgba(40,3,15,0.05)`,
                 transition: 'background 0.1s',
               }}
-              onMouseEnter={e => e.currentTarget.style.background = 'rgba(196,99,58,0.06)'}
+              onMouseEnter={e => e.currentTarget.style.background = 'rgba(40,3,15,0.06)'}
               onMouseLeave={e => e.currentTarget.style.background = 'transparent'}
             >
               {s}
@@ -139,13 +139,13 @@ function TypeaheadTagSelect({ options, selected, onChange, placeholder }) {
           <div
             onMouseDown={e => { e.preventDefault(); setOpen(false); setCustomMode(true) }}
             style={{
-              padding: '9px 13px', fontSize: 12.5, fontFamily: '"DM Sans", sans-serif',
+              padding: '9px 13px', fontSize: 13, fontFamily: '"General Sans", sans-serif',
               color: 'var(--ink-muted)', cursor: 'pointer',
-              borderTop: suggestions.length > 0 ? `0.5px solid rgba(28,26,23,0.08)` : 'none',
+              borderTop: suggestions.length > 0 ? `0.5px solid rgba(40,3,15,0.08)` : 'none',
               display: 'flex', alignItems: 'center', gap: 6,
               transition: 'background 0.1s',
             }}
-            onMouseEnter={e => e.currentTarget.style.background = 'rgba(196,99,58,0.06)'}
+            onMouseEnter={e => e.currentTarget.style.background = 'rgba(40,3,15,0.06)'}
             onMouseLeave={e => e.currentTarget.style.background = 'transparent'}
           >
             <span style={{ fontSize: 15, lineHeight: 1 }}>+</span>
@@ -163,17 +163,17 @@ function TypeaheadTagSelect({ options, selected, onChange, placeholder }) {
             onKeyDown={e => { if (e.key === 'Enter') addCustom(e); if (e.key === 'Escape') { setCustomMode(false); setCustomVal('') } }}
             placeholder="Type and click Add…"
             autoFocus
-            style={{ ...INPUT_STYLE, flex: 1, padding: '8px 11px', fontSize: 12.5 }}
-            onFocus={e => e.target.style.borderColor = 'rgba(196,99,58,0.45)'}
+            style={{ ...INPUT_STYLE, flex: 1, padding: '8px 11px', fontSize: 13 }}
+            onFocus={e => e.target.style.borderColor = 'rgba(40,3,15,0.45)'}
             onBlur={e => e.target.style.borderColor = BD}
           />
           <button
             type="button"
             onClick={addCustom}
             style={{
-              padding: '8px 16px', borderRadius: 10, fontSize: 12.5, cursor: 'pointer',
+              padding: '8px 16px', borderRadius: 10, fontSize: 13, cursor: 'pointer',
               background: 'var(--tc)', border: 'none',
-              color: '#fff', fontFamily: '"DM Sans", sans-serif', whiteSpace: 'nowrap',
+              color: '#fff', fontFamily: '"General Sans", sans-serif', whiteSpace: 'nowrap',
               fontWeight: 500,
             }}
           >
@@ -185,7 +185,7 @@ function TypeaheadTagSelect({ options, selected, onChange, placeholder }) {
             style={{
               padding: '8px 10px', borderRadius: 10, fontSize: 13, cursor: 'pointer',
               background: 'var(--paper)', border: `1.5px solid ${BD}`,
-              color: 'var(--ink-muted)', fontFamily: '"DM Sans", sans-serif',
+              color: 'var(--ink-muted)', fontFamily: '"General Sans", sans-serif',
             }}
           >
             ×
@@ -279,7 +279,7 @@ export default function TherapistApplicationModal({ onClose }) {
         onClick={handleOverlayClick}
         style={{
           position: 'fixed', inset: 0, zIndex: 600,
-          background: 'rgba(28,26,23,0.45)',
+          background: 'rgba(40,3,15,0.45)',
           backdropFilter: 'blur(4px)',
           display: 'flex', alignItems: 'center', justifyContent: 'center',
           padding: '16px',
@@ -289,17 +289,17 @@ export default function TherapistApplicationModal({ onClose }) {
           className="animate-fade-up"
           style={{
             background: 'var(--paper)', borderRadius: 18,
-            border: '0.5px solid rgba(28,26,23,0.09)',
-            boxShadow: '0 24px 72px rgba(28,26,23,0.18)',
+            border: '0.5px solid rgba(40,3,15,0.09)',
+            boxShadow: '0 24px 72px rgba(40,3,15,0.18)',
             maxWidth: 420, width: '100%',
             padding: '48px 32px', textAlign: 'center',
           }}
         >
           <div style={{ fontSize: 40, marginBottom: 18 }}>💌</div>
-          <h2 style={{ fontFamily: '"Lora", serif', fontSize: 22, fontWeight: 700, color: 'var(--ink)', marginBottom: 10, letterSpacing: '-0.3px' }}>
+          <h2 style={{ fontFamily: '"Gambetta", serif', fontSize: 22, fontWeight: 400, color: 'var(--ink)', marginBottom: 10, letterSpacing: '-0.03em' }}>
             Application received
           </h2>
-          <p style={{ fontFamily: '"Lora", serif', fontStyle: 'italic', fontSize: 14, color: 'var(--ink-muted)', lineHeight: 1.7, marginBottom: 28 }}>
+          <p style={{ fontFamily: '"General Sans", sans-serif', fontSize: 14, color: 'var(--ink-muted)', lineHeight: 1.7, marginBottom: 28 }}>
             Thank you for joining our therapist network. We'll review your application and reach out within a few business days.
           </p>
           <button
@@ -308,7 +308,7 @@ export default function TherapistApplicationModal({ onClose }) {
               padding: '11px 28px', borderRadius: 100,
               background: 'var(--tc)', color: '#fff',
               border: 'none', cursor: 'pointer',
-              fontSize: 13.5, fontFamily: '"DM Sans", sans-serif', fontWeight: 500,
+              fontSize: 13.5, fontFamily: '"General Sans", sans-serif', fontWeight: 500,
             }}
           >
             Done
@@ -324,7 +324,7 @@ export default function TherapistApplicationModal({ onClose }) {
       onClick={handleOverlayClick}
       style={{
         position: 'fixed', inset: 0, zIndex: 600,
-        background: 'rgba(28,26,23,0.45)',
+        background: 'rgba(40,3,15,0.45)',
         backdropFilter: 'blur(4px)',
         display: 'flex', alignItems: 'flex-start', justifyContent: 'center',
         overflowY: 'auto', padding: '24px 16px',
@@ -334,8 +334,8 @@ export default function TherapistApplicationModal({ onClose }) {
         className="animate-fade-up"
         style={{
           background: 'var(--paper)', borderRadius: 18,
-          border: '0.5px solid rgba(28,26,23,0.09)',
-          boxShadow: '0 24px 72px rgba(28,26,23,0.18)',
+          border: '0.5px solid rgba(40,3,15,0.09)',
+          boxShadow: '0 24px 72px rgba(40,3,15,0.18)',
           width: '100%', maxWidth: 620,
           marginBottom: 24,
         }}
@@ -345,16 +345,16 @@ export default function TherapistApplicationModal({ onClose }) {
         <div style={{
           display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between',
           padding: '22px 24px 18px',
-          borderBottom: '0.5px solid rgba(28,26,23,0.07)',
+          borderBottom: '0.5px solid rgba(40,3,15,0.07)',
         }}>
           <div>
-            <div style={{ fontSize: 10, letterSpacing: '2px', textTransform: 'uppercase', color: 'var(--tc)', marginBottom: 6, fontFamily: '"DM Sans", sans-serif', fontWeight: 600 }}>
+            <div style={{ fontSize: 13, color: 'var(--tc)', marginBottom: 6, fontFamily: '"General Sans", sans-serif', fontWeight: 600 }}>
               For professionals
             </div>
-            <h2 style={{ fontFamily: '"Lora", serif', fontSize: 20, fontWeight: 700, color: 'var(--ink)', letterSpacing: '-0.3px', margin: 0 }}>
+            <h2 style={{ fontFamily: '"Gambetta", serif', fontSize: 22, fontWeight: 400, color: 'var(--ink)', letterSpacing: '-0.03em', margin: 0 }}>
               Apply to join our therapist network
             </h2>
-            <p style={{ margin: '6px 0 0', fontSize: 13, color: 'var(--ink-muted)', fontFamily: '"DM Sans", sans-serif', lineHeight: 1.5 }}>
+            <p style={{ margin: '6px 0 0', fontSize: 13, color: 'var(--ink-muted)', fontFamily: '"General Sans", sans-serif', lineHeight: 1.5 }}>
               Applications are reviewed manually. Approved therapists appear in the public directory.
             </p>
           </div>
@@ -363,8 +363,8 @@ export default function TherapistApplicationModal({ onClose }) {
             style={{
               flexShrink: 0, marginLeft: 16,
               width: 32, height: 32, borderRadius: 8,
-              border: '0.5px solid rgba(28,26,23,0.1)',
-              background: 'rgba(28,26,23,0.04)', color: 'var(--ink-muted)',
+              border: '0.5px solid rgba(40,3,15,0.1)',
+              background: 'rgba(40,3,15,0.04)', color: 'var(--ink-muted)',
               cursor: 'pointer', display: 'flex', alignItems: 'center',
               justifyContent: 'center', fontSize: 20, lineHeight: 1,
             }}
@@ -388,7 +388,7 @@ export default function TherapistApplicationModal({ onClose }) {
                   onChange={set('firstName')}
                   placeholder="Sarah"
                   maxLength={60}
-                  onFocus={e => e.target.style.borderColor = 'rgba(196,99,58,0.45)'}
+                  onFocus={e => e.target.style.borderColor = 'rgba(40,3,15,0.45)'}
                   onBlur={e => e.target.style.borderColor = BD}
                 />
               </div>
@@ -401,7 +401,7 @@ export default function TherapistApplicationModal({ onClose }) {
                   onChange={set('lastName')}
                   placeholder="Reynolds"
                   maxLength={60}
-                  onFocus={e => e.target.style.borderColor = 'rgba(196,99,58,0.45)'}
+                  onFocus={e => e.target.style.borderColor = 'rgba(40,3,15,0.45)'}
                   onBlur={e => e.target.style.borderColor = BD}
                 />
               </div>
@@ -418,7 +418,7 @@ export default function TherapistApplicationModal({ onClose }) {
                   onChange={set('email')}
                   placeholder="you@practice.com"
                   maxLength={120}
-                  onFocus={e => e.target.style.borderColor = 'rgba(196,99,58,0.45)'}
+                  onFocus={e => e.target.style.borderColor = 'rgba(40,3,15,0.45)'}
                   onBlur={e => e.target.style.borderColor = BD}
                 />
               </div>
@@ -431,7 +431,7 @@ export default function TherapistApplicationModal({ onClose }) {
                   onChange={set('phone')}
                   placeholder="+1 (555) 000-0000"
                   maxLength={30}
-                  onFocus={e => e.target.style.borderColor = 'rgba(196,99,58,0.45)'}
+                  onFocus={e => e.target.style.borderColor = 'rgba(40,3,15,0.45)'}
                   onBlur={e => e.target.style.borderColor = BD}
                 />
               </div>
@@ -448,7 +448,7 @@ export default function TherapistApplicationModal({ onClose }) {
                   onChange={set('website')}
                   placeholder="https://yourpractice.com"
                   maxLength={200}
-                  onFocus={e => e.target.style.borderColor = 'rgba(196,99,58,0.45)'}
+                  onFocus={e => e.target.style.borderColor = 'rgba(40,3,15,0.45)'}
                   onBlur={e => e.target.style.borderColor = BD}
                 />
               </div>
@@ -461,7 +461,7 @@ export default function TherapistApplicationModal({ onClose }) {
                   onChange={set('bookingLink')}
                   placeholder="https://calendly.com/you"
                   maxLength={200}
-                  onFocus={e => e.target.style.borderColor = 'rgba(196,99,58,0.45)'}
+                  onFocus={e => e.target.style.borderColor = 'rgba(40,3,15,0.45)'}
                   onBlur={e => e.target.style.borderColor = BD}
                 />
               </div>
@@ -478,7 +478,7 @@ export default function TherapistApplicationModal({ onClose }) {
                   onChange={set('location')}
                   placeholder="New York, NY"
                   maxLength={100}
-                  onFocus={e => e.target.style.borderColor = 'rgba(196,99,58,0.45)'}
+                  onFocus={e => e.target.style.borderColor = 'rgba(40,3,15,0.45)'}
                   onBlur={e => e.target.style.borderColor = BD}
                 />
               </div>
@@ -491,7 +491,7 @@ export default function TherapistApplicationModal({ onClose }) {
                   onChange={set('licenseNumber')}
                   placeholder="NY Lic. #PSY-00000"
                   maxLength={80}
-                  onFocus={e => e.target.style.borderColor = 'rgba(196,99,58,0.45)'}
+                  onFocus={e => e.target.style.borderColor = 'rgba(40,3,15,0.45)'}
                   onBlur={e => e.target.style.borderColor = BD}
                 />
               </div>
@@ -507,8 +507,8 @@ export default function TherapistApplicationModal({ onClose }) {
                     type="button"
                     onClick={() => setForm(f => ({ ...f, sessionType: opt }))}
                     style={{
-                      padding: '6px 16px', borderRadius: 100, fontSize: 12,
-                      fontFamily: '"DM Sans", sans-serif', cursor: 'pointer', transition: 'all 0.12s',
+                      padding: '6px 16px', borderRadius: 6, fontSize: 12,
+                      fontFamily: '"General Sans", sans-serif', cursor: 'pointer', transition: 'all 0.12s',
                       background: form.sessionType === opt ? 'var(--tc)' : 'var(--paper)',
                       color: form.sessionType === opt ? '#fff' : 'var(--ink-soft)',
                       border: form.sessionType === opt ? '1.5px solid var(--tc)' : `1.5px solid ${BD}`,
@@ -551,10 +551,10 @@ export default function TherapistApplicationModal({ onClose }) {
                 onChange={set('about')}
                 placeholder="Describe your background, approach, and how you support clients…"
                 maxLength={1200}
-                onFocus={e => e.target.style.borderColor = 'rgba(196,99,58,0.45)'}
+                onFocus={e => e.target.style.borderColor = 'rgba(40,3,15,0.45)'}
                 onBlur={e => e.target.style.borderColor = BD}
               />
-              <div style={{ textAlign: 'right', fontSize: 10.5, color: 'var(--ink-muted)', fontFamily: '"DM Sans", sans-serif', marginTop: 3 }}>
+              <div style={{ textAlign: 'right', fontSize: 12, color: 'var(--ink-muted)', fontFamily: '"General Sans", sans-serif', marginTop: 3 }}>
                 {form.about.length}/1200
               </div>
             </div>
@@ -568,10 +568,10 @@ export default function TherapistApplicationModal({ onClose }) {
                 onChange={set('quote')}
                 placeholder="How do you recommend Letter from Heart to your clients?"
                 maxLength={400}
-                onFocus={e => e.target.style.borderColor = 'rgba(196,99,58,0.45)'}
+                onFocus={e => e.target.style.borderColor = 'rgba(40,3,15,0.45)'}
                 onBlur={e => e.target.style.borderColor = BD}
               />
-              <div style={{ textAlign: 'right', fontSize: 10.5, color: 'var(--ink-muted)', fontFamily: '"DM Sans", sans-serif', marginTop: 3 }}>
+              <div style={{ textAlign: 'right', fontSize: 12, color: 'var(--ink-muted)', fontFamily: '"General Sans", sans-serif', marginTop: 3 }}>
                 {form.quote.length}/400
               </div>
             </div>
@@ -586,10 +586,10 @@ export default function TherapistApplicationModal({ onClose }) {
                 onChange={set('profileImage')}
                 placeholder="https://… (link to a professional headshot)"
                 maxLength={500}
-                onFocus={e => e.target.style.borderColor = 'rgba(196,99,58,0.45)'}
+                onFocus={e => e.target.style.borderColor = 'rgba(40,3,15,0.45)'}
                 onBlur={e => e.target.style.borderColor = BD}
               />
-              <p style={{ margin: '5px 0 0', fontSize: 11, color: 'var(--ink-muted)', fontFamily: '"DM Sans", sans-serif' }}>
+              <p style={{ margin: '5px 0 0', fontSize: 12, color: 'var(--ink-muted)', fontFamily: '"General Sans", sans-serif' }}>
                 Link to a publicly accessible image (LinkedIn, your website, etc.)
               </p>
             </div>
@@ -597,17 +597,17 @@ export default function TherapistApplicationModal({ onClose }) {
             {/* Error */}
             {error && (
               <div style={{
-                background: 'rgba(196,99,58,0.07)', border: '0.5px solid rgba(196,99,58,0.25)',
+                background: 'rgba(40,3,15,0.07)', border: '0.5px solid rgba(40,3,15,0.25)',
                 borderRadius: 10, padding: '11px 14px',
-                fontSize: 13, color: 'var(--tc)', fontFamily: '"DM Sans", sans-serif',
+                fontSize: 13, color: 'var(--tc)', fontFamily: '"General Sans", sans-serif',
               }}>
                 {error}
               </div>
             )}
 
             {/* Footer */}
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap', paddingTop: 8, borderTop: '0.5px solid rgba(28,26,23,0.07)' }}>
-              <p style={{ margin: 0, fontSize: 11, color: 'var(--ink-muted)', fontFamily: '"DM Sans", sans-serif', lineHeight: 1.55 }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap', paddingTop: 8, borderTop: '0.5px solid rgba(40,3,15,0.07)' }}>
+              <p style={{ margin: 0, fontSize: 12, color: 'var(--ink-muted)', fontFamily: '"General Sans", sans-serif', lineHeight: 1.55 }}>
                 🔒 Your application is reviewed privately. We'll email you once a decision is made.
               </p>
               <div style={{ display: 'flex', gap: 10, flexShrink: 0 }}>
@@ -615,10 +615,10 @@ export default function TherapistApplicationModal({ onClose }) {
                   type="button"
                   onClick={onClose}
                   style={{
-                    padding: '10px 20px', borderRadius: 100, fontSize: 13,
-                    fontFamily: '"DM Sans", sans-serif', cursor: 'pointer',
+                    padding: '10px 20px', borderRadius: 6, fontSize: 13,
+                    fontFamily: '"General Sans", sans-serif', cursor: 'pointer',
                     background: 'transparent', color: 'var(--ink-muted)',
-                    border: '0.5px solid rgba(28,26,23,0.15)',
+                    border: '0.5px solid rgba(40,3,15,0.15)',
                   }}
                 >
                   Cancel
@@ -627,9 +627,9 @@ export default function TherapistApplicationModal({ onClose }) {
                   type="submit"
                   disabled={loading}
                   style={{
-                    padding: '10px 26px', borderRadius: 100, fontSize: 13,
-                    fontFamily: '"DM Sans", sans-serif', fontWeight: 500, cursor: loading ? 'default' : 'pointer',
-                    background: loading ? 'rgba(196,99,58,0.5)' : 'var(--tc)', color: '#fff',
+                    padding: '10px 26px', borderRadius: 6, fontSize: 13,
+                    fontFamily: '"General Sans", sans-serif', fontWeight: 500, cursor: loading ? 'default' : 'pointer',
+                    background: loading ? 'rgba(40,3,15,0.5)' : 'var(--tc)', color: '#fff',
                     border: 'none', transition: 'background 0.15s',
                   }}
                 >

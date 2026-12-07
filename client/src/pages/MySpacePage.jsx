@@ -3,8 +3,8 @@ import { useApp } from '../context/AppContext'
 import { apiFetch } from '../utils/api'
 import LetterCard from '../components/LetterCard'
 
-const BD = '#E0D4BC'
-const FT = '#F2EBE0'
+const BD = "#F0DFD1";
+const FT = "#F0DFD1";
 
 // ── Edit Modal ────────────────────────────────────────────────────────────────
 const MOOD_OPTIONS = [
@@ -27,9 +27,12 @@ function EditModal({ letter, onSave, onClose }) {
   const isStranger = letter.type === 'stranger'
 
   async function handleSave() {
-    setError('')
-    if (!message.trim()) { setError('Message cannot be empty.'); return }
-    setSaving(true)
+    setError("");
+    if (!message.trim()) {
+      setError("Message cannot be empty.");
+      return;
+    }
+    setSaving(true);
     try {
       const res  = await apiFetch(`/api/letters/${letter._id}`, {
         method: 'PUT',
@@ -59,9 +62,9 @@ function EditModal({ letter, onSave, onClose }) {
         {/* Header */}
         <div className="flex items-center justify-between px-6 pt-5 pb-4 flex-shrink-0" style={{ borderBottom: `1px solid ${FT}` }}>
           <div>
-            <span style={{ fontFamily: '"Lora", serif', fontSize: 18, fontWeight: 600, color: 'var(--ink)' }}>Edit Letter</span>
+            <span style={{ fontFamily: '"Gambetta", serif', letterSpacing: '-0.03em', fontSize: 22, fontWeight: 400, color: 'var(--ink)' }}>Edit Letter</span>
             {isStranger && (
-              <span style={{ marginLeft: 10, fontSize: 10, padding: '2px 8px', borderRadius: 20, fontWeight: 600, letterSpacing: '0.5px', textTransform: 'uppercase', background: 'rgba(122,158,142,0.1)', color: 'var(--sage)', border: '1px solid rgba(122,158,142,0.25)', fontFamily: '"DM Sans", sans-serif' }}>
+              <span style={{ marginLeft: 10, fontSize: 13, padding: '2px 8px', borderRadius: 6, fontWeight: 600, background: 'rgba(88,143,96,0.1)', color: 'var(--sage)', border: '1px solid rgba(88,143,96,0.25)', fontFamily: '"General Sans", sans-serif' }}>
                 Caring Stranger
               </span>
             )}
@@ -72,7 +75,7 @@ function EditModal({ letter, onSave, onClose }) {
         {/* Scrollable body */}
         <div className="px-6 py-5 flex flex-col gap-4 overflow-y-auto">
           <label className="flex flex-col gap-1">
-            <span className="text-[11px] uppercase tracking-[1px] font-medium" style={{ color: 'var(--ink-muted)' }}>Subject</span>
+            <span className="text-[13px] font-medium" style={{ color: 'var(--ink-muted)' }}>Subject</span>
             <input
               value={subject}
               onChange={e => setSubject(e.target.value)}
@@ -82,7 +85,7 @@ function EditModal({ letter, onSave, onClose }) {
           </label>
 
           <label className="flex flex-col gap-1">
-            <span className="text-[11px] uppercase tracking-[1px] font-medium" style={{ color: 'var(--ink-muted)' }}>Message</span>
+            <span className="text-[13px] font-medium" style={{ color: 'var(--ink-muted)' }}>Message</span>
             <textarea
               value={message}
               onChange={e => setMessage(e.target.value)}
@@ -94,7 +97,7 @@ function EditModal({ letter, onSave, onClose }) {
 
           {/* Mood picker */}
           <div className="flex flex-col gap-2">
-            <span className="text-[11px] uppercase tracking-[1px] font-medium" style={{ color: 'var(--ink-muted)' }}>Mood</span>
+            <span className="text-[13px] font-medium" style={{ color: 'var(--ink-muted)' }}>Mood</span>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
               {MOOD_OPTIONS.map(opt => (
                 <button
@@ -103,8 +106,8 @@ function EditModal({ letter, onSave, onClose }) {
                   onClick={() => setMood(opt.value)}
                   style={{
                     display: 'inline-flex', alignItems: 'center', gap: 5,
-                    padding: '5px 11px', borderRadius: 20, cursor: 'pointer',
-                    fontSize: 12, fontFamily: '"DM Sans", sans-serif', fontWeight: 500,
+                    padding: '5px 11px', borderRadius: 6, cursor: 'pointer',
+                    fontSize: 12, fontFamily: '"General Sans", sans-serif', fontWeight: 500,
                     transition: 'all 0.12s',
                     background: mood === opt.value ? 'var(--ink)' : 'var(--paper)',
                     color:      mood === opt.value ? 'var(--cream)' : 'var(--ink-soft)',
@@ -119,7 +122,7 @@ function EditModal({ letter, onSave, onClose }) {
           </div>
 
           {error && (
-            <div className="text-[12px] px-3 py-2 rounded-[7px]" style={{ color: 'var(--tc)', background: 'rgba(196,99,58,0.07)', border: '1px solid rgba(196,99,58,0.2)' }}>
+            <div className="text-[12px] px-3 py-2 rounded-[7px]" style={{ color: 'var(--tc)', background: 'rgba(40,3,15,0.07)', border: '1px solid rgba(40,3,15,0.2)' }}>
               {error}
             </div>
           )}
@@ -133,43 +136,137 @@ function EditModal({ letter, onSave, onClose }) {
         </div>
       </div>
     </div>
-  )
+  );
 }
 
 // ── Delete Modal ──────────────────────────────────────────────────────────────
 function DeleteModal({ letter, onConfirm, onClose, deleting }) {
   return (
-    <div className="fixed inset-0 z-[500] flex items-center justify-center" style={{ background: 'rgba(26,18,8,0.45)', backdropFilter: 'blur(4px)' }} onClick={e => { if (e.target === e.currentTarget) onClose() }}>
-      <div className="w-full max-w-[400px] mx-4 overflow-hidden animate-fade-up" style={{ background: 'var(--cream)', border: `1px solid ${BD}`, borderRadius: 16, boxShadow: '0 24px 64px rgba(26,18,8,0.18)' }}>
+    <div
+      className="fixed inset-0 z-[500] flex items-center justify-center"
+      style={{ background: "rgba(26,18,8,0.45)", backdropFilter: "blur(4px)" }}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
+      <div
+        className="w-full max-w-[400px] mx-4 overflow-hidden animate-fade-up"
+        style={{
+          background: "var(--cream)",
+          border: `1px solid ${BD}`,
+          borderRadius: 16,
+          boxShadow: "0 24px 64px rgba(26,18,8,0.18)",
+        }}
+      >
         <div className="px-6 py-6 text-center">
           <div className="text-[32px] mb-3">🗑️</div>
-          <div style={{ fontFamily: '"Lora", serif', fontSize: 18, fontWeight: 600, color: 'var(--ink)', marginBottom: 8 }}>Delete this letter?</div>
-          <div className="text-[13px] font-light mb-1" style={{ color: 'var(--ink-muted)' }}>"{letter.subject}"</div>
-          <div className="text-[12px] font-light mb-6" style={{ color: 'var(--ink-muted)' }}>This cannot be undone.</div>
+          <div
+            style={{
+              fontFamily: '"Gambetta", serif', letterSpacing: '-0.03em',
+              fontSize: 22,
+              fontWeight: 400,
+              color: "var(--ink)",
+              marginBottom: 8,
+            }}
+          >
+            Delete this letter?
+          </div>
+          <div
+            className="text-[13px] font-light mb-1"
+            style={{ color: "var(--ink-muted)" }}
+          >
+            "{letter.subject}"
+          </div>
+          <div
+            className="text-[12px] font-light mb-6"
+            style={{ color: "var(--ink-muted)" }}
+          >
+            This cannot be undone.
+          </div>
           <div className="flex gap-2 justify-center">
-            <button onClick={onClose} className="px-5 py-[9px] rounded-pill font-sans text-[13px] cursor-pointer bg-transparent" style={{ color: 'var(--ink-muted)', border: `1px solid ${BD}` }}>Cancel</button>
-            <button onClick={onConfirm} disabled={deleting} className="px-5 py-[9px] rounded-pill font-sans text-[13px] font-medium border-none cursor-pointer disabled:opacity-50" style={{ background: 'var(--tc)', color: '#fff' }}>{deleting ? 'Deleting…' : 'Yes, delete'}</button>
+            <button
+              onClick={onClose}
+              className="px-5 py-[9px] rounded-pill font-sans text-[13px] cursor-pointer bg-transparent"
+              style={{ color: "var(--ink-muted)", border: `1px solid ${BD}` }}
+            >
+              Cancel
+            </button>
+            <button
+              onClick={onConfirm}
+              disabled={deleting}
+              className="px-5 py-[9px] rounded-pill font-sans text-[13px] font-medium border-none cursor-pointer disabled:opacity-50"
+              style={{ background: "var(--tc)", color: "#fff" }}
+            >
+              {deleting ? "Deleting…" : "Yes, delete"}
+            </button>
           </div>
         </div>
       </div>
     </div>
-  )
+  );
 }
 
 // ── Empty state ───────────────────────────────────────────────────────────────
 function EmptyState({ icon, title, subtitle, cta, onCta }) {
   return (
-    <div style={{ textAlign: 'center', padding: '64px 40px', borderRadius: 16, background: 'rgba(255,255,255,0.5)', border: `1.5px dashed ${BD}` }}>
+    <div
+      style={{
+        textAlign: "center",
+        padding: "64px 40px",
+        borderRadius: 16,
+        background: "rgba(255,255,255,0.5)",
+        border: `1.5px dashed ${BD}`,
+      }}
+    >
       <div style={{ fontSize: 44, marginBottom: 16, opacity: 0.4 }}>{icon}</div>
-      <div style={{ fontFamily: '"Lora", serif', fontSize: 20, fontWeight: 600, color: 'var(--ink)', marginBottom: 10 }}>{title}</div>
-      {subtitle && <p style={{ fontFamily: 'Lora, serif', fontStyle: 'italic', fontSize: 13.5, color: 'var(--ink-muted)', lineHeight: 1.7, maxWidth: 300, margin: '0 auto 24px' }}>{subtitle}</p>}
+      <div
+        style={{
+          fontFamily: '"Gambetta", serif', letterSpacing: '-0.03em',
+          fontSize: 22,
+          fontWeight: 400,
+          color: "var(--ink)",
+          marginBottom: 10,
+        }}
+      >
+        {title}
+      </div>
+      {subtitle && (
+        <p
+          style={{
+            fontFamily: '"General Sans", sans-serif', fontSize: 15,
+            color: "var(--ink-muted)",
+            lineHeight: 1.7,
+            maxWidth: 300,
+            margin: "0 auto 24px",
+          }}
+        >
+          {subtitle}
+        </p>
+      )}
       {cta && (
-        <button onClick={onCta} style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: 'var(--tc)', color: '#fff', border: 'none', borderRadius: 10, padding: '12px 22px', fontFamily: '"DM Sans", sans-serif', fontSize: 13, fontWeight: 500, cursor: 'pointer', boxShadow: '0 4px 14px rgba(139,58,42,0.25)' }}>
+        <button
+          onClick={onCta}
+          style={{
+            display: "inline-flex",
+            alignItems: "center",
+            gap: 8,
+            background: "var(--tc)",
+            color: "#fff",
+            border: "none",
+            borderRadius: 10,
+            padding: "12px 22px",
+            fontFamily: '"General Sans", sans-serif',
+            fontSize: 13,
+            fontWeight: 500,
+            cursor: "pointer",
+            boxShadow: "0 4px 14px rgba(139,58,42,0.25)",
+          }}
+        >
           {cta}
         </button>
       )}
     </div>
-  )
+  );
 }
 
 // ── Tab button ────────────────────────────────────────────────────────────────
@@ -178,55 +275,86 @@ function Tab({ label, count, active, onClick }) {
     <button
       onClick={onClick}
       style={{
-        display: 'inline-flex', alignItems: 'center', gap: 7,
-        padding: '6px 13px', borderRadius: 8,
-        border: `1px solid ${active ? 'rgba(196,99,58,0.35)' : 'rgba(28,26,23,0.1)'}`,
-        background: active ? 'rgba(196,99,58,0.06)' : 'var(--paper)',
-        color: active ? 'var(--tc)' : 'var(--ink-soft)',
-        fontFamily: '"DM Sans", sans-serif', fontSize: 12.5, fontWeight: active ? 500 : 400,
-        cursor: 'pointer', transition: 'all 0.18s',
-        boxShadow: active ? '0 2px 10px rgba(196,99,58,0.1)' : 'none',
+        display: "inline-flex",
+        alignItems: "center",
+        gap: 7,
+        height: 40,
+        padding: "0 14px",
+        borderRadius: 8,
+        border: "none",
+        background: active ? "var(--ink)" : "transparent",
+        color: active ? "var(--paper)" : "var(--ink)",
+        fontFamily: '"General Sans", sans-serif',
+        fontSize: 14,
+        fontWeight: 500,
+        cursor: "pointer",
+        transition: "background 0.15s",
       }}
     >
       {label}
       {count != null && (
-        <span style={{ fontSize: 10.5, padding: '2px 8px', borderRadius: 20, fontWeight: 600, background: active ? 'rgba(196,99,58,0.12)' : 'rgba(26,18,8,0.05)', color: active ? 'var(--tc)' : 'var(--ink-muted)' }}>
+        <span
+          style={{
+            fontSize: 12,
+            padding: "2px 8px",
+            borderRadius: 6,
+            fontWeight: 600,
+            background: active ? "var(--lemon)" : "var(--cream)",
+            color: "var(--ink)",
+          }}
+        >
           {count}
         </span>
       )}
     </button>
-  )
+  );
 }
 
 // ── Page ──────────────────────────────────────────────────────────────────────
 export default function MySpacePage() {
   const {
-    navigate, mySpaceTab, userRole, canReadFeed, canWriteStranger,
-    personalLetters, refreshPersonalLetters,
-    ownStrangerLetters, refreshOwnStrangerLetters,
-    strangerLetters, refreshStrangerLetters,
-    sentLetters, refreshLetters,
-    receivedLetters, refreshReceivedLetters,
+    navigate,
+    mySpaceTab,
+    userRole,
+    canReadFeed,
+    canWriteStranger,
+    personalLetters,
+    refreshPersonalLetters,
+    ownStrangerLetters,
+    refreshOwnStrangerLetters,
+    strangerLetters,
+    refreshStrangerLetters,
+    sentLetters,
+    refreshLetters,
+    receivedLetters,
+    refreshReceivedLetters,
     openLetterPanel,
     refreshAnalytics,
-  } = useApp()
+  } = useApp();
 
-  const [activeTab, setActiveTab]           = useState(mySpaceTab || 'all')
-  const [personal, setPersonal]             = useState(personalLetters)
-  const [stranger, setStranger]             = useState(ownStrangerLetters)
-  const [editingLetter, setEditingLetter]   = useState(null)
-  const [deletingLetter, setDeletingLetter] = useState(null)
-  const [deleting, setDeleting]             = useState(false)
+  const [activeTab, setActiveTab] = useState(mySpaceTab || "all");
+  const [personal, setPersonal] = useState(personalLetters);
+  const [stranger, setStranger] = useState(ownStrangerLetters);
+  const [editingLetter, setEditingLetter] = useState(null);
+  const [deletingLetter, setDeletingLetter] = useState(null);
+  const [deleting, setDeleting] = useState(false);
 
   useEffect(() => {
-    refreshPersonalLetters(); refreshOwnStrangerLetters(); refreshLetters(); refreshReceivedLetters()
-    if (canReadFeed) refreshStrangerLetters()
-    refreshAnalytics()
-  }, []) // eslint-disable-line
-  useEffect(() => { setPersonal(personalLetters) }, [personalLetters])
-  useEffect(() => { setStranger(ownStrangerLetters) }, [ownStrangerLetters])
+    refreshPersonalLetters();
+    refreshOwnStrangerLetters();
+    refreshLetters();
+    refreshReceivedLetters();
+    if (canReadFeed) refreshStrangerLetters();
+    refreshAnalytics();
+  }, []); // eslint-disable-line
+  useEffect(() => {
+    setPersonal(personalLetters);
+  }, [personalLetters]);
+  useEffect(() => {
+    setStranger(ownStrangerLetters);
+  }, [ownStrangerLetters]);
 
-  const readLetters = strangerLetters.filter(l => l.hasRead)
+  const readLetters = strangerLetters.filter((l) => l.hasRead);
 
   // Tabs config
   const TABS = [
@@ -240,19 +368,24 @@ export default function MySpacePage() {
 
   // Letters visible per tab
   const visibleLetters = (() => {
-    if (activeTab === 'personal') return personal.map(l => ({ ...l, _cardType: 'personal' }))
-    if (activeTab === 'sent')     return sentLetters.map(l => ({ ...l, _cardType: 'sent' }))
-    if (activeTab === 'received') return receivedLetters.map(l => ({ ...l, _cardType: 'received' }))
-    if (activeTab === 'stranger') return stranger.map(l => ({ ...l, _cardType: 'stranger' }))
-    if (activeTab === 'read')     return readLetters.map(l => ({ ...l, _cardType: 'read' }))
+    if (activeTab === "personal")
+      return personal.map((l) => ({ ...l, _cardType: "personal" }));
+    if (activeTab === "sent")
+      return sentLetters.map((l) => ({ ...l, _cardType: "sent" }));
+    if (activeTab === "received")
+      return receivedLetters.map((l) => ({ ...l, _cardType: "received" }));
+    if (activeTab === "stranger")
+      return stranger.map((l) => ({ ...l, _cardType: "stranger" }));
+    if (activeTab === "read")
+      return readLetters.map((l) => ({ ...l, _cardType: "read" }));
     // all tab
     return [
-      ...personal.map(l => ({ ...l, _cardType: 'personal' })),
-      ...stranger.map(l => ({ ...l, _cardType: 'stranger' })),
-      ...sentLetters.map(l => ({ ...l, _cardType: 'sent' })),
-      ...receivedLetters.map(l => ({ ...l, _cardType: 'received' })),
-    ].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
-  })()
+      ...personal.map((l) => ({ ...l, _cardType: "personal" })),
+      ...stranger.map((l) => ({ ...l, _cardType: "stranger" })),
+      ...sentLetters.map((l) => ({ ...l, _cardType: "sent" })),
+      ...receivedLetters.map((l) => ({ ...l, _cardType: "received" })),
+    ].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+  })();
 
   function handleSaved(updated) {
     setPersonal(prev => prev.map(l => l._id === updated._id ? updated : l))
@@ -261,66 +394,182 @@ export default function MySpacePage() {
   }
 
   async function handleDeleteConfirm() {
-    setDeleting(true)
+    setDeleting(true);
     try {
-      const res = await apiFetch(`/api/letters/${deletingLetter._id}`, { method: 'DELETE' })
+      const res = await apiFetch(`/api/letters/${deletingLetter._id}`, {
+        method: "DELETE",
+      });
       if (res.ok) {
-        setPersonal(prev => prev.filter(l => l._id !== deletingLetter._id))
-        setDeletingLetter(null)
+        setPersonal((prev) => prev.filter((l) => l._id !== deletingLetter._id));
+        setDeletingLetter(null);
       }
-    } catch { }
-    finally { setDeleting(false) }
+    } catch {
+    } finally {
+      setDeleting(false);
+    }
   }
 
-  const ROLE_LABEL = { seeker: 'Seeker', listener: 'Listener', both: 'Both' }
-  const ROLE_COLOR = { seeker: 'var(--tc)', listener: 'var(--sage)', both: 'var(--purple)' }
+  const ROLE_LABEL = { seeker: "Seeker", listener: "Listener", both: "Both" };
+  const ROLE_COLOR = {
+    seeker: "var(--tc)",
+    listener: "var(--sage)",
+    both: "var(--purple)",
+  };
 
   return (
-    <main className="page-enter w-full flex justify-center px-4 sm:px-6" style={{ paddingTop: 56, paddingBottom: 80 }}>
+    <main
+      className="page-enter w-full flex justify-center px-4 sm:px-6"
+      style={{ paddingTop: 56, paddingBottom: 80 }}
+    >
       <div className="w-full max-w-3xl lg:max-w-4xl">
-
-      {/* ── Header ──────────────────────────────────────────────────── */}
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, marginBottom: 20, flexWrap: 'wrap' }}>
-        <div>
-          <h1 style={{ fontFamily: '"Lora", serif', fontSize: 26, fontWeight: 700, color: 'var(--ink)', lineHeight: 1.2, letterSpacing: '-0.4px', marginBottom: 5 }}>
-            My Space
-          </h1>
-          <p style={{ fontFamily: '"DM Sans", sans-serif', fontSize: 13, color: 'var(--ink-muted)', margin: 0 }}>
-            Everything you've written, read, and held.
-          </p>
+        {/* ── Header ──────────────────────────────────────────────────── */}
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: 12,
+            marginBottom: 20,
+            flexWrap: "wrap",
+          }}
+        >
+          <div>
+            <h1
+              style={{
+                fontFamily: '"Gambetta", serif',
+                fontSize: 'clamp(36px, 4vw, 52px)',
+                fontWeight: 400,
+                color: "var(--ink)",
+                lineHeight: 1.05,
+                letterSpacing: '-0.03em',
+                marginBottom: 5,
+              }}
+            >
+              My Space
+            </h1>
+            <p
+              style={{
+                fontFamily: '"General Sans", sans-serif',
+                fontSize: 13,
+                color: "var(--ink-muted)",
+                margin: 0,
+              }}
+            >
+              Everything you've written, read, and held.
+            </p>
+          </div>
+          <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+            <span
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 5,
+                fontSize: 13,
+                padding: "4px 11px",
+                borderRadius: 6,
+                fontWeight: 600,
+                background: `${ROLE_COLOR[userRole]}12`,
+                color: ROLE_COLOR[userRole],
+                border: `1px solid ${ROLE_COLOR[userRole]}35`,
+              }}
+            >
+              <span
+                style={{
+                  width: 5,
+                  height: 5,
+                  borderRadius: "50%",
+                  background: ROLE_COLOR[userRole],
+                }}
+              />
+              {ROLE_LABEL[userRole]}
+            </span>
+            <button
+              onClick={() => navigate("write")}
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 6,
+                background: "var(--tc)",
+                color: "#fff",
+                border: "none",
+                borderRadius: 8,
+                padding: "8px 16px",
+                fontFamily: '"General Sans", sans-serif',
+                fontSize: 13,
+                fontWeight: 500,
+                cursor: "pointer",
+                transition: "all 0.2s",
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.opacity = "0.88";
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.opacity = "1";
+              }}
+            >
+              + Write
+            </button>
+          </div>
         </div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 10.5, padding: '4px 11px', borderRadius: 20, fontWeight: 600, letterSpacing: '0.6px', textTransform: 'uppercase', background: `${ROLE_COLOR[userRole]}12`, color: ROLE_COLOR[userRole], border: `1px solid ${ROLE_COLOR[userRole]}35` }}>
-            <span style={{ width: 5, height: 5, borderRadius: '50%', background: ROLE_COLOR[userRole] }} />
-            {ROLE_LABEL[userRole]}
-          </span>
-          <button
-            onClick={() => navigate('write')}
-            style={{ display: 'inline-flex', alignItems: 'center', gap: 6, background: 'var(--tc)', color: '#fff', border: 'none', borderRadius: 8, padding: '8px 16px', fontFamily: '"DM Sans", sans-serif', fontSize: 12.5, fontWeight: 500, cursor: 'pointer', transition: 'all 0.2s' }}
-            onMouseEnter={e => { e.currentTarget.style.opacity = '0.88' }}
-            onMouseLeave={e => { e.currentTarget.style.opacity = '1' }}
+
+        {/* ── Tabs ────────────────────────────────────────────────────── */}
+        <div
+          style={{
+            display: "inline-flex",
+            background: "#FFFFFF",
+            border: "1px solid #EFE7E2",
+            borderRadius: 12,
+            padding: 6,
+            gap: 4,
+            flexWrap: "wrap",
+            marginBottom: 18,
+          }}
+        >
+          {TABS.map((t) => (
+            <Tab
+              key={t.id}
+              label={t.label}
+              count={t.count}
+              active={activeTab === t.id}
+              onClick={() => setActiveTab(t.id)}
+            />
+          ))}
+        </div>
+
+        {/* ── Count row ───────────────────────────────────────────────── */}
+        {visibleLetters.length > 0 && (
+          <div
+            style={{
+              marginBottom: 14,
+              display: "flex",
+              alignItems: "center",
+              gap: 10,
+            }}
           >
-            + Write
-          </button>
-        </div>
-      </div>
-
-      {/* ── Tabs ────────────────────────────────────────────────────── */}
-      <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginBottom: 18 }}>
-        {TABS.map(t => (
-          <Tab key={t.id} label={t.label} count={t.count} active={activeTab === t.id} onClick={() => setActiveTab(t.id)} />
-        ))}
-      </div>
-
-      {/* ── Count row ───────────────────────────────────────────────── */}
-      {visibleLetters.length > 0 && (
-        <div style={{ marginBottom: 14, display: 'flex', alignItems: 'center', gap: 10 }}>
-          <span style={{ background: 'rgba(28,26,23,0.06)', color: 'var(--ink-soft)', padding: '4px 12px', borderRadius: 20, fontSize: 12, fontWeight: 500, fontFamily: '"DM Sans", sans-serif' }}>
-            {visibleLetters.length} {visibleLetters.length === 1 ? 'letter' : 'letters'}
-          </span>
-          <span style={{ fontSize: 12.5, color: 'var(--ink-muted)', fontFamily: 'Lora, serif', fontStyle: 'italic' }}>sorted by newest</span>
-        </div>
-      )}
+            <span
+              style={{
+                background: "rgba(40,3,15,0.06)",
+                color: "var(--ink-soft)",
+                padding: "4px 12px",
+                borderRadius: 6,
+                fontSize: 12,
+                fontWeight: 500,
+                fontFamily: '"General Sans", sans-serif',
+              }}
+            >
+              {visibleLetters.length}{" "}
+              {visibleLetters.length === 1 ? "letter" : "letters"}
+            </span>
+            <span
+              style={{
+                fontSize: 13,
+                color: "var(--ink-muted)",
+                fontFamily: '"General Sans", sans-serif', }}
+            >
+              sorted by newest
+            </span>
+          </div>
+        )}
 
       {/* ── Content ─────────────────────────────────────────────────── */}
       {visibleLetters.length === 0 ? (
@@ -355,33 +604,90 @@ export default function MySpacePage() {
         </div>
       )}
 
-      {/* ── Compose teaser ──────────────────────────────────────────── */}
-      {visibleLetters.length > 0 && (
-        <ComposeTeaserBar onClick={() => navigate('write')} />
-      )}
+        {/* ── Compose teaser ──────────────────────────────────────────── */}
+        {visibleLetters.length > 0 && (
+          <ComposeTeaserBar onClick={() => navigate("write")} />
+        )}
 
-      {/* ── Modals ──────────────────────────────────────────────────── */}
-      {editingLetter  && <EditModal   letter={editingLetter}  onSave={handleSaved}        onClose={() => setEditingLetter(null)} />}
-      {deletingLetter && <DeleteModal letter={deletingLetter} onConfirm={handleDeleteConfirm} onClose={() => setDeletingLetter(null)} deleting={deleting} />}
+        {/* ── Modals ──────────────────────────────────────────────────── */}
+        {editingLetter && (
+          <EditModal
+            letter={editingLetter}
+            onSave={handleSaved}
+            onClose={() => setEditingLetter(null)}
+          />
+        )}
+        {deletingLetter && (
+          <DeleteModal
+            letter={deletingLetter}
+            onConfirm={handleDeleteConfirm}
+            onClose={() => setDeletingLetter(null)}
+            deleting={deleting}
+          />
+        )}
       </div>
     </main>
-  )
+  );
 }
 
 function ComposeTeaserBar({ onClick }) {
-  const [hov, setHov] = useState(false)
+  const [hov, setHov] = useState(false);
   return (
     <div
       onClick={onClick}
       onMouseEnter={() => setHov(true)}
       onMouseLeave={() => setHov(false)}
-      style={{ marginTop: 28, border: `1.5px dashed ${hov ? 'var(--tc)' : BD}`, borderRadius: 14, padding: '22px 28px', display: 'flex', alignItems: 'center', gap: 16, cursor: 'pointer', background: hov ? 'rgba(139,58,42,0.03)' : 'transparent', transition: 'border-color 0.2s, background 0.2s' }}
+      style={{
+        marginTop: 28,
+        border: `1.5px dashed ${hov ? "var(--tc)" : BD}`,
+        borderRadius: 14,
+        padding: "22px 28px",
+        display: "flex",
+        alignItems: "center",
+        gap: 16,
+        cursor: "pointer",
+        background: hov ? "rgba(139,58,42,0.03)" : "transparent",
+        transition: "border-color 0.2s, background 0.2s",
+      }}
     >
-      <div style={{ width: 40, height: 40, borderRadius: '50%', background: hov ? '#fde8e4' : '#EDE5D4', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 22, color: 'var(--tc)', flexShrink: 0, transition: 'background 0.2s' }}>+</div>
+      <div
+        style={{
+          width: 40,
+          height: 40,
+          borderRadius: "50%",
+          background: hov ? "#fde8e4" : "#F0DFD1",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          fontSize: 22,
+          color: "var(--tc)",
+          flexShrink: 0,
+          transition: "background 0.2s",
+        }}
+      >
+        +
+      </div>
       <div>
-        <div style={{ fontFamily: '"Lora", serif', fontSize: 16, fontWeight: 600, color: 'var(--ink)', marginBottom: 3 }}>Begin a new letter</div>
-        <div style={{ fontFamily: 'Lora, serif', fontStyle: 'italic', fontSize: 13, color: 'var(--ink-muted)' }}>No pressure. Start with "Dear…" and see where it goes.</div>
+        <div
+          style={{
+            fontFamily: '"Gambetta", serif', letterSpacing: '-0.03em',
+            fontSize: 22,
+            fontWeight: 400,
+            color: "var(--ink)",
+            marginBottom: 3,
+          }}
+        >
+          Begin a new letter
+        </div>
+        <div
+          style={{
+            fontFamily: '"General Sans", sans-serif', fontSize: 13,
+            color: "var(--ink-muted)",
+          }}
+        >
+          No pressure. Start with "Dear…" and see where it goes.
+        </div>
       </div>
     </div>
-  )
+  );
 }

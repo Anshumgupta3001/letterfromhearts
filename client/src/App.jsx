@@ -19,6 +19,10 @@ import ReportIssuePage from './pages/ReportIssuePage'
 import TherapistsPage from './pages/TherapistsPage'
 import AdminDashboardPage from './pages/AdminDashboardPage'
 import AuthPage from './pages/AuthPage'
+import NewLandingPage from './pages/NewLandingPage'
+import SupportPage from './pages/SupportPage'
+import { HOME_PATH, supportPageFor } from './utils/supportRoutes'
+import { useState } from 'react'
 import OnboardingModal from './components/OnboardingModal'
 import { useApp } from './context/AppContext'
 import FocusPage from './pages/FocusPage'
@@ -49,10 +53,24 @@ function PageRouter() {
   const path = window.location.pathname
   const deepLink = parseDeepLink(path)
   const deepLinkHandled = useRef(false)
+  // Signed-out visitors get the login page; /signup or an invite link (?email=) opens sign-up.
+  // (There is no landing page at "/": the Shopify site runs at the root domain; the new landing page is /home.)
+  const [authMode] = useState(() => {
+    if (path.startsWith('/signup') || new URLSearchParams(window.location.search).get('email')) return 'signup'
+    if (path.startsWith('/login')) return 'login'
+    return null
+  })
 
   // Admin bypass — no auth required, no URL rewriting
   const adminPaths = ['/admin-secret-dashboard', '/admin/dashboard']
   if (adminPaths.includes(path)) return <AdminDashboardPage />
+
+  // New landing page at /home: public, same for everyone
+  if (path.replace(/\/+$/, '') === HOME_PATH) return <NewLandingPage />
+
+  // Public support pages (privacy, terms, refund, contact): same for signed-in and signed-out visitors
+  const supportPage = supportPageFor(path)
+  if (supportPage) return <SupportPage page={supportPage} />
 
   if (authLoading) {
     return (
@@ -69,12 +87,7 @@ function PageRouter() {
       window.history.replaceState({}, '', `/login?redirect=${encodeURIComponent(path)}`)
       return <AuthPage initialMode="login" />
     }
-    // Normalise any non-auth URL to /signup so refresh works cleanly
-    if (!AUTH_PATHS.includes(path)) {
-      window.history.replaceState({}, '', '/signup')
-    }
-    const initialMode = window.location.pathname === '/login' ? 'login' : 'signup'
-    return <AuthPage initialMode={initialMode} />
+    return <AuthPage key={authMode || 'login'} initialMode={authMode || 'login'} />
   }
 
   // ── Authenticated ──────────────────────────────────────────────────────────

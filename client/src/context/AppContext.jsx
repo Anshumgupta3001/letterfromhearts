@@ -35,6 +35,9 @@ export function AppProvider({ children }) {
       setCurrentPage('myspace')
       setMySpaceTab('received')
       setPendingReplyLetterId('')
+    } else {
+      // Letter started on the landing page before sign-up — open Write so it's restored
+      try { if (localStorage.getItem('lfh_draft')) setCurrentPage('write') } catch { /* ignore */ }
     }
     window.history.replaceState({}, '', '/welcome')
   }

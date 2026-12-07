@@ -17,7 +17,7 @@ export const FOCUS_CATEGORIES = [
 
 // Warm gradients in the site's palette — used as image fallbacks and tints
 const G = {
-  terracotta: 'linear-gradient(135deg, #C4633A 0%, #E09A6B 100%)',
+  terracotta: 'linear-gradient(135deg, #28030F 0%, #E09A6B 100%)',
   gold:       'linear-gradient(135deg, #B98A2F 0%, #E4C36A 100%)',
   dusk:       'linear-gradient(135deg, #8A5A44 0%, #C08A6A 100%)',
   sage:       'linear-gradient(135deg, #6C7C59 0%, #A3B18A 100%)',

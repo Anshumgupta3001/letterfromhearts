@@ -47,15 +47,15 @@ function TermsModal({ onClose }) {
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center px-4"
-      style={{ background: 'rgba(28,26,23,0.45)', backdropFilter: 'blur(4px)' }}
+      style={{ background: 'rgba(40,3,15,0.45)', backdropFilter: 'blur(4px)' }}
       onClick={e => { if (e.target === e.currentTarget) onClose() }}
     >
       <div
         className="relative w-full max-w-[560px] rounded-[20px] overflow-hidden"
         style={{
           background: 'var(--paper)',
-          border: '0.5px solid rgba(28,26,23,0.1)',
-          boxShadow: '0 24px 64px rgba(28,26,23,0.18)',
+          border: '0.5px solid rgba(40,3,15,0.1)',
+          boxShadow: '0 24px 64px rgba(40,3,15,0.18)',
           maxHeight: '82vh',
           display: 'flex',
           flexDirection: 'column',
@@ -64,18 +64,18 @@ function TermsModal({ onClose }) {
         {/* Header */}
         <div
           className="flex items-center justify-between px-7 py-5 flex-shrink-0"
-          style={{ borderBottom: '0.5px solid rgba(28,26,23,0.08)' }}
+          style={{ borderBottom: '0.5px solid rgba(40,3,15,0.08)' }}
         >
           <div>
-            <div className="font-lora text-[18px] font-medium" style={{ color: 'var(--ink)' }}>Terms &amp; Conditions</div>
-            <div className="text-[11px] mt-0.5 font-light" style={{ color: 'var(--ink-muted)' }}>Last updated April 2025</div>
+            <div className="font-lora text-[18px] font-normal tracking-[-0.03em]" style={{ color: 'var(--ink)' }}>Terms &amp; Conditions</div>
+            <div className="text-[12px] mt-0.5 font-light" style={{ color: 'var(--ink-muted)' }}>Last updated April 2025</div>
           </div>
           <button
             onClick={onClose}
             className="w-8 h-8 flex items-center justify-center rounded-full transition-colors duration-150"
-            style={{ background: 'rgba(28,26,23,0.06)', color: 'var(--ink-soft)', border: 'none', cursor: 'pointer', fontSize: 16 }}
-            onMouseEnter={e => e.currentTarget.style.background = 'rgba(28,26,23,0.11)'}
-            onMouseLeave={e => e.currentTarget.style.background = 'rgba(28,26,23,0.06)'}
+            style={{ background: 'rgba(40,3,15,0.06)', color: 'var(--ink-soft)', border: 'none', cursor: 'pointer', fontSize: 16 }}
+            onMouseEnter={e => e.currentTarget.style.background = 'rgba(40,3,15,0.11)'}
+            onMouseLeave={e => e.currentTarget.style.background = 'rgba(40,3,15,0.06)'}
           >
             ✕
           </button>
@@ -89,7 +89,7 @@ function TermsModal({ onClose }) {
 
           {TERMS_SECTIONS.map(s => (
             <div key={s.title}>
-              <div className="text-[12px] uppercase tracking-[1px] font-semibold mb-1.5" style={{ color: 'var(--tc)' }}>
+              <div className="text-[13px] font-semibold mb-1.5" style={{ color: 'var(--tc)' }}>
                 {s.title}
               </div>
               <p className="text-[13px] font-light leading-[1.75]" style={{ color: 'var(--ink-soft)' }}>
@@ -100,7 +100,7 @@ function TermsModal({ onClose }) {
 
           <div
             className="rounded-[12px] px-4 py-3.5 mt-1"
-            style={{ background: 'rgba(196,99,58,0.05)', border: '0.5px solid rgba(196,99,58,0.15)' }}
+            style={{ background: 'rgba(40,3,15,0.05)', border: '0.5px solid rgba(40,3,15,0.15)' }}
           >
             <p className="text-[12px] font-light leading-[1.7] italic" style={{ color: 'var(--ink-muted)' }}>
               For questions or concerns, please contact us at{' '}
@@ -112,12 +112,12 @@ function TermsModal({ onClose }) {
         {/* Footer */}
         <div
           className="px-7 py-4 flex-shrink-0 flex justify-end"
-          style={{ borderTop: '0.5px solid rgba(28,26,23,0.08)' }}
+          style={{ borderTop: '0.5px solid rgba(40,3,15,0.08)' }}
         >
           <button
             onClick={onClose}
             className="px-6 py-2.5 rounded-pill font-sans text-[13px] font-medium border-none cursor-pointer transition-all duration-200 hover:-translate-y-px"
-            style={{ background: 'var(--ink)', color: 'var(--cream)', boxShadow: '0 4px 12px rgba(28,26,23,0.15)' }}
+            style={{ background: 'var(--ink)', color: 'var(--cream)', boxShadow: '0 4px 12px rgba(40,3,15,0.15)' }}
           >
             Got it
           </button>
@@ -130,20 +130,20 @@ function TermsModal({ onClose }) {
 const ROLES = [
   {
     id:          'both',
-    icon:        '🌿',
+    short:       'Both',
     label:       'Seeker + Listener',
     desc:        'I want to write and listen — give words and receive them.',
     recommended: true,
   },
   {
     id:    'seeker',
-    icon:  '✍️',
+    short: 'Write',
     label: 'Seeker',
     desc:  'I want to write letters — to myself, a stranger, or someone I know.',
   },
   {
     id:    'listener',
-    icon:  '👂',
+    short: 'Listen',
     label: 'Listener',
     desc:  'I want to read letters and show up for people who need to be heard.',
   },
@@ -186,16 +186,20 @@ function IconEye({ open }) {
 
 
 // ── Field components ──────────────────────────────────────────────────────────
-function FieldInput({ label, type = 'text', value, onChange, placeholder, hint, icon }) {
+const FIELD_LABEL = 'text-[11px] uppercase tracking-[1.2px] font-medium'
+const fieldBorder = focused => `1px solid ${focused ? 'var(--ink)' : 'rgba(40,3,15,0.14)'}`
+const fieldRing   = focused => (focused ? '0 0 0 3px rgba(40,3,15,0.08)' : 'none')
+
+function FieldInput({ label, type = 'text', value, onChange, placeholder, hint, icon, autoComplete }) {
   const [focused, setFocused] = useState(false)
   return (
     <label className="flex flex-col gap-1.5">
-      <span className="text-[11px] uppercase tracking-[1.2px] font-medium" style={{ color: 'var(--ink-muted)' }}>{label}</span>
+      {label && <span className={FIELD_LABEL} style={{ color: 'var(--ink-muted)' }}>{label}</span>}
       <div className="relative">
         {icon && (
           <span
             className="absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
-            style={{ color: focused ? 'var(--tc)' : 'var(--ink-muted)' }}
+            style={{ color: focused ? 'var(--ink)' : 'var(--ink-muted)' }}
           >
             {icon}
           </span>
@@ -205,6 +209,7 @@ function FieldInput({ label, type = 'text', value, onChange, placeholder, hint, 
           value={value}
           onChange={e => onChange(e.target.value)}
           placeholder={placeholder}
+          autoComplete={autoComplete}
           onFocus={() => setFocused(true)}
           onBlur={() => setFocused(false)}
           className="w-full py-[11px] rounded-[10px] font-sans text-[14px] text-ink outline-none transition-all duration-200"
@@ -212,26 +217,27 @@ function FieldInput({ label, type = 'text', value, onChange, placeholder, hint, 
             paddingLeft: icon ? '40px' : '14px',
             paddingRight: '14px',
             background: 'var(--cream)',
-            border: `1px solid ${focused ? 'var(--tc)' : 'rgba(28,26,23,0.14)'}`,
-            boxShadow: focused ? '0 0 0 3px rgba(196,99,58,0.08)' : 'none',
+            border: fieldBorder(focused),
+            boxShadow: fieldRing(focused),
+            boxSizing: 'border-box',
           }}
         />
       </div>
-      {hint && <span className="text-[10px] font-light" style={{ color: 'var(--ink-muted)' }}>{hint}</span>}
+      {hint && <span className="text-[11px] font-light" style={{ color: 'var(--ink-muted)' }}>{hint}</span>}
     </label>
   )
 }
 
-function PasswordInput({ label, value, onChange, placeholder }) {
-  const [focused,  setFocused]  = useState(false)
-  const [showPw,   setShowPw]   = useState(false)
+function PasswordInput({ label, value, onChange, placeholder, autoComplete = 'current-password' }) {
+  const [focused, setFocused] = useState(false)
+  const [showPw,  setShowPw]  = useState(false)
   return (
     <label className="flex flex-col gap-1.5">
-      <span className="text-[11px] uppercase tracking-[1.2px] font-medium" style={{ color: 'var(--ink-muted)' }}>{label}</span>
+      <span className={FIELD_LABEL} style={{ color: 'var(--ink-muted)' }}>{label}</span>
       <div className="relative">
         <span
           className="absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
-          style={{ color: focused ? 'var(--tc)' : 'var(--ink-muted)' }}
+          style={{ color: focused ? 'var(--ink)' : 'var(--ink-muted)' }}
         >
           <IconLock />
         </span>
@@ -240,6 +246,7 @@ function PasswordInput({ label, value, onChange, placeholder }) {
           value={value}
           onChange={e => onChange(e.target.value)}
           placeholder={placeholder}
+          autoComplete={autoComplete}
           onFocus={() => setFocused(true)}
           onBlur={() => setFocused(false)}
           className="w-full py-[11px] rounded-[10px] font-sans text-[14px] text-ink outline-none transition-all duration-200"
@@ -247,14 +254,15 @@ function PasswordInput({ label, value, onChange, placeholder }) {
             paddingLeft: '40px',
             paddingRight: '44px',
             background: 'var(--cream)',
-            border: `1px solid ${focused ? 'var(--tc)' : 'rgba(28,26,23,0.14)'}`,
-            boxShadow: focused ? '0 0 0 3px rgba(196,99,58,0.08)' : 'none',
+            border: fieldBorder(focused),
+            boxShadow: fieldRing(focused),
+            boxSizing: 'border-box',
           }}
         />
         <button
           type="button"
-          tabIndex={-1}
           onClick={() => setShowPw(v => !v)}
+          aria-label={showPw ? 'Hide password' : 'Show password'}
           className="absolute right-3 top-1/2 -translate-y-1/2 p-1 rounded transition-colors duration-150"
           style={{ color: 'var(--ink-muted)', background: 'none', border: 'none', cursor: 'pointer' }}
           onMouseEnter={e => e.currentTarget.style.color = 'var(--ink)'}
@@ -267,21 +275,170 @@ function PasswordInput({ label, value, onChange, placeholder }) {
   )
 }
 
-// ── Decorative floating letter cards (left panel) ─────────────────────────────
-function FloatingCard({ style, children }) {
+// ── Layout: 45% illustration panel (left) / 55% form (right) ──────────────────
+const PANEL_INK   = '#2A0512'
+const PANEL_CREAM = '#FFF6E6'
+const STAMP_PINK  = '#F7C9D6'
+const SERIF = '"Gambetta", Georgia, serif'
+const SANS  = '"General Sans", sans-serif'
+
+const AUTH_LAYOUT_CSS = `
+.lfh-auth {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
+}
+.lfh-auth-form  { grid-column: 2; grid-row: 1; }
+.lfh-auth-panel {
+  grid-column: 1; grid-row: 1;
+  margin: 12px 0 12px 12px;
+  border-radius: 28px;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  container-type: inline-size;
+  background: linear-gradient(160deg, #FBF7B4 0%, #F8F396 52%, #EEE57A 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 128px 40px 48px;
+  box-sizing: border-box;
+}
+.lfh-auth-panel::before {
+  content: '';
+  position: absolute; inset: 0; z-index: -1;
+  background-image: radial-gradient(rgba(42,5,18,0.09) 1px, transparent 1px);
+  background-size: 22px 22px;
+  pointer-events: none;
+}
+.lfh-auth-heart { position: absolute; top: 28px; left: 30px; width: 78px; transform: rotate(-12deg); }
+.lfh-auth-note  {
+  position: absolute; top: 58px; left: 50%;
+  transform: translateX(-50%) rotate(-2deg);
+  font-family: 'Caveat', cursive; font-size: 26px; font-weight: 500;
+  color: ${PANEL_INK}; opacity: 0.8; white-space: nowrap; margin: 0;
+}
+@container (max-width: 520px) {
+  .lfh-auth-heart { width: 56px; top: 20px; left: 20px; }
+  .lfh-auth-note  { top: 84px; }
+  .lfh-auth-panel { padding-top: 140px; }
+}
+@media (max-width: 899px) {
+  .lfh-auth { grid-template-columns: minmax(0, 1fr); }
+  .lfh-auth-form  { grid-column: 1; grid-row: 1; }
+  .lfh-auth-panel { display: none; }
+}
+`
+
+function HandHeart({ className }) {
   return (
-    <div
-      className="absolute rounded-[12px] px-4 py-3"
-      style={{
-        background: 'rgba(255,255,255,0.65)',
-        border: '0.5px solid rgba(196,99,58,0.15)',
-        boxShadow: '0 8px 32px rgba(28,26,23,0.08)',
-        backdropFilter: 'blur(6px)',
-        ...style,
-      }}
-    >
-      {children}
-    </div>
+    <svg className={className} viewBox="0 0 80 72" fill="none" stroke={PANEL_INK} strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M40 65C27 55 6 42 6 24C6 12 15 5 25 6C32 7 37 12 40 19C43 11 49 5 57 5C68 5 75 14 74 25C73 42 55 55 42 66" />
+      <path d="M37 63C40 66 44 65 47 61" />
+    </svg>
+  )
+}
+
+function Sparkle({ size, style }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill={PANEL_INK} aria-hidden="true" style={{ position: 'absolute', ...style }}>
+      <path d="M12 1C13 8 16 11 23 12C16 13 13 16 12 23C11 16 8 13 1 12C8 11 11 8 12 1Z" />
+    </svg>
+  )
+}
+
+function SmallHeart({ size = 12, fill = PANEL_INK }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill={fill} aria-hidden="true">
+      <path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 4.3 2.6.1.2.3.2.4 0 .7-1.4 2.2-2.6 4.3-2.6 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/>
+    </svg>
+  )
+}
+
+function AuthIllustrationPanel() {
+  return (
+    <aside className="lfh-auth-panel" aria-label="Example letter">
+      {/* Doodles */}
+      <HandHeart className="lfh-auth-heart" />
+      <Sparkle size={26} style={{ top: 34, right: 40 }} />
+      <Sparkle size={15} style={{ top: 72, right: 78 }} />
+      <p className="lfh-auth-note" aria-hidden="true">real words, real people ♡</p>
+
+      {/* Card stack */}
+      <div style={{ position: 'relative', width: '100%', maxWidth: 470 }}>
+        <div style={{ position: 'relative' }}>
+          {/* Back layer — envelope */}
+          <div aria-hidden="true" style={{
+            position: 'absolute', inset: '-16px 6px 18px -6px', borderRadius: 22,
+            background: PANEL_CREAM, transform: 'rotate(5deg)', overflow: 'hidden',
+            boxShadow: '0 14px 30px -12px rgba(150,138,30,0.45)',
+          }}>
+            <svg width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none" style={{ position: 'absolute', inset: 0 }}>
+              <path d="M0 0 L50 52 L100 0" fill="none" stroke={PANEL_INK} strokeOpacity="0.12" strokeWidth="0.6" vectorEffect="non-scaling-stroke" />
+              <path d="M0 100 L42 48 M100 100 L58 48" fill="none" stroke={PANEL_INK} strokeOpacity="0.07" strokeWidth="0.6" vectorEffect="non-scaling-stroke" />
+            </svg>
+            <span style={{ position: 'absolute', top: 10, left: 20, fontFamily: SANS, fontSize: 9, fontWeight: 600, letterSpacing: '0.18em', textTransform: 'uppercase', color: PANEL_INK, opacity: 0.5 }}>
+              Sealed with care
+            </span>
+          </div>
+
+          {/* Main letter card */}
+          <article style={{
+            position: 'relative', background: '#FFFFFF', borderRadius: 22,
+            padding: '34px 30px 32px 56px', boxSizing: 'border-box',
+            transform: 'rotate(-1.2deg)',
+            boxShadow: '0 26px 50px -16px rgba(170,155,30,0.5), 0 4px 14px rgba(42,5,18,0.06)',
+            backgroundImage: `linear-gradient(to right, transparent 0 38px, rgba(232,140,165,0.55) 38px 39px, transparent 39px),
+                              repeating-linear-gradient(to bottom, transparent 0 37px, rgba(42,5,18,0.07) 37px 38px)`,
+          }}>
+            <span style={{ position: 'absolute', top: -16, right: 22, background: 'var(--ink)', color: 'var(--paper)', borderRadius: 69, padding: '8px 14px', fontSize: 13, fontWeight: 500, transform: 'rotate(3deg)' }}>Written by a person</span>
+
+            {/* Postage stamp */}
+            <div aria-hidden="true" style={{
+              position: 'absolute', top: 30, right: 24, width: 44, height: 52,
+              background: STAMP_PINK, borderRadius: 4, border: `1.5px dashed rgba(42,5,18,0.35)`,
+              display: 'flex', alignItems: 'center', justifyContent: 'center',
+              transform: 'rotate(6deg)',
+            }}>
+              <SmallHeart size={18} />
+            </div>
+
+            <p style={{ margin: 0, paddingRight: 56, fontFamily: SERIF, fontSize: 30, letterSpacing: '-0.03em', color: 'var(--ink)' }}>Dear Mom,</p>
+            <p style={{ margin: '12px 0 0', fontFamily: SERIF, letterSpacing: '-0.03em', fontSize: 22, lineHeight: 1.5, color: 'var(--ink)' }}>
+              I never thanked you for driving me to every practice in that old car. I notice it now, every time I drive my own kids.
+            </p>
+            <p style={{ margin: '14px 0 40px', fontFamily: SANS, fontSize: 17, color: 'var(--ink-muted)' }}>— Sarah</p>
+          </article>
+        </div>
+
+        {/* Reply card — overlaps bottom-right of the letter */}
+        <div style={{
+          position: 'relative', width: '78%', marginLeft: 'auto', marginTop: -44, marginRight: -10,
+          background: PANEL_INK, color: PANEL_CREAM, borderRadius: 18,
+          padding: '16px 20px 18px', boxSizing: 'border-box',
+          transform: 'rotate(2deg)',
+          boxShadow: '0 18px 36px -14px rgba(42,5,18,0.45)',
+        }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontFamily: SANS, fontSize: 13, fontWeight: 500 }}>
+            <span style={{ width: 22, height: 22, borderRadius: '50%', background: '#F8F396', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+              <SmallHeart size={11} />
+            </span>
+            A stranger wrote back
+          </div>
+          <p style={{ margin: '10px 0 0', fontFamily: SERIF, fontStyle: 'italic', fontSize: 19, lineHeight: 1.4, letterSpacing: '-0.02em' }}>
+            She noticed too, Sarah. Every single drive.
+          </p>
+        </div>
+      </div>
+
+      {/* Chips */}
+      <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 8, marginTop: 36 }}>
+        {['Free to write', 'Private until you send it', 'No ads, never sold'].map(t => (
+          <span key={t} style={{ fontSize: 14, fontWeight: 500, background: 'rgba(255,255,255,0.75)', backdropFilter: 'blur(6px)', WebkitBackdropFilter: 'blur(6px)', color: 'var(--ink)', borderRadius: 8, padding: '9px 12px' }}>{t}</span>
+        ))}
+      </div>
+    </aside>
   )
 }
 
@@ -292,10 +449,11 @@ function getReplyFromUrl() {
   return new URLSearchParams(window.location.search).get('reply') || ''
 }
 
-export default function AuthPage({ initialMode = 'signup' }) {
+export default function AuthPage({ initialMode = 'signup', onBack }) {
   const { login } = useApp()
   const emailFromUrl = getEmailFromUrl()
   const replyFromUrl = getReplyFromUrl()
+  const hasDraft = (() => { try { return !!localStorage.getItem('lfh_draft') } catch { return false } })()
   // Priority: ?reply → login (existing user), ?email → signup (invite), initialMode (URL-driven)
   const [mode, setMode] = useState(() => {
     if (replyFromUrl) return 'login'
@@ -350,16 +508,8 @@ export default function AuthPage({ initialMode = 'signup' }) {
         setError('Password must be at least 6 characters.')
         return
       }
-      if (password !== confirmPassword) {
-        setError('Passwords do not match.')
-        return
-      }
-      if (!source) {
-        setError('Please tell us where you heard about us.')
-        return
-      }
-      if (source === 'Other' && !otherSource.trim()) {
-        setError('Please specify where you heard about us.')
+      if (!name.trim()) {
+        setError('Please add your name.')
         return
       }
     }
@@ -368,7 +518,7 @@ export default function AuthPage({ initialMode = 'signup' }) {
     try {
       const url  = mode === 'signup' ? '/api/auth/signup' : '/api/auth/login'
       const body = mode === 'signup'
-        ? { name, email, password, role, source, otherSource }
+        ? { name, email, password, role, source: source === 'Other' && !otherSource.trim() ? '' : source, otherSource }
         : { email, password }
       const res  = await fetch(url, {
         method: 'POST',
@@ -400,387 +550,221 @@ export default function AuthPage({ initialMode = 'signup' }) {
     }
   }
 
+  const isSignup = mode === 'signup'
+
   return (
-    <div className="min-h-screen flex" style={{ background: 'var(--cream)' }}>
+    <div className="lfh-auth" style={{ background: 'var(--cream)' }}>
+      <style>{AUTH_LAYOUT_CSS}</style>
 
-      {/* ── LEFT PANEL — emotional hero ──────────────────────────────────── */}
-      <div
-        className="hidden lg:flex flex-col justify-between px-14 py-12 relative overflow-hidden flex-shrink-0"
-        style={{
-          width: '44%',
-          background: 'linear-gradient(145deg, #fdf6ec 0%, #f5e9d8 50%, #ede0cc 100%)',
-          borderRight: '0.5px solid rgba(196,99,58,0.12)',
-        }}
-      >
-        {/* Soft blur blobs */}
-        <div
-          className="absolute rounded-full pointer-events-none"
-          style={{ width: 320, height: 320, top: -80, right: -80, background: 'rgba(196,99,58,0.06)', filter: 'blur(60px)' }}
-        />
-        <div
-          className="absolute rounded-full pointer-events-none"
-          style={{ width: 240, height: 240, bottom: 60, left: -60, background: 'rgba(122,158,142,0.08)', filter: 'blur(50px)' }}
-        />
+      {/* ── RIGHT — form (first on mobile) ──────────────────────────────── */}
+      <div className="lfh-auth-form flex flex-col" style={{ minWidth: 0 }}>
+        <div className="flex-1 flex flex-col items-center justify-center" style={{ padding: '28px 20px 40px' }}>
+          <div style={{ width: '100%', maxWidth: 400 }}>
 
-        {/* Back link + Logo */}
-        <div className="flex flex-col gap-4">
-          <a
-            href="https://letterfromheart.com"
-            style={{ display: 'inline-flex', alignItems: 'center', gap: 6, color: 'var(--ink-muted)', textDecoration: 'none', fontSize: 12, fontFamily: '"DM Sans", sans-serif', fontWeight: 400, transition: 'color 0.15s' }}
-            onMouseEnter={e => e.currentTarget.style.color = 'var(--tc)'}
-            onMouseLeave={e => e.currentTarget.style.color = 'var(--ink-muted)'}
-          >
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M19 12H5M12 5l-7 7 7 7"/>
-            </svg>
-            Back
-          </a>
-          <div className="flex items-center gap-3">
-            <img src="/favicon.png" alt="Letter from Heart" style={{ width: 36, height: 36, objectFit: 'contain', flexShrink: 0, borderRadius: 8, filter: 'drop-shadow(0 1px 3px rgba(28,26,23,0.12))' }} />
-            <div className="font-lora text-[20px] italic font-medium" style={{ color: 'var(--ink)' }}>Letter from Heart</div>
-          </div>
-        </div>
-
-        {/* Center — main copy + floating cards */}
-        <div className="flex-1 flex flex-col justify-center py-12 relative">
-          {/* Floating letter card 1 */}
-          <FloatingCard style={{ top: '0%', right: '4%', transform: 'rotate(3deg)', maxWidth: 210 }}>
-            <div className="text-[10px] uppercase tracking-[1px] font-medium mb-1.5" style={{ color: 'var(--tc)' }}>To my future self</div>
-            <div className="font-lora text-[13px] leading-[1.7]" style={{ color: 'var(--ink-soft)' }}>
-              "I hope you've been kind to yourself. You deserved rest back then."
+            {/* Logo — centred */}
+            <div className="flex items-center justify-center" style={{ gap: 10, marginBottom: 24 }}>
+              <span style={{ width: 30, height: 30, borderRadius: '50%', background: 'var(--ink)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="var(--lemon)" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 4.3 2.6.1.2.3.2.4 0 .7-1.4 2.2-2.6 4.3-2.6 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>
+              </span>
+              <span style={{ fontFamily: '"Gambetta", Georgia, serif', fontSize: 22, letterSpacing: '-0.03em', color: 'var(--ink)' }}>Letter from Heart</span>
             </div>
-            <div className="text-[10px] mt-2" style={{ color: 'var(--ink-muted)' }}>— Anonymous · Personal</div>
-          </FloatingCard>
 
-          {/* Floating letter card 2 */}
-          <FloatingCard style={{ bottom: '8%', left: '0%', transform: 'rotate(-2deg)', maxWidth: 200 }}>
-            <div className="text-[10px] uppercase tracking-[1px] font-medium mb-1.5" style={{ color: 'var(--sage)' }}>A stranger wrote</div>
-            <div className="font-lora text-[13px] leading-[1.7]" style={{ color: 'var(--ink-soft)' }}>
-              "You are not alone in feeling this way."
-            </div>
-            <div className="text-[10px] mt-2" style={{ color: 'var(--ink-muted)' }}>— Anonymous · Caring Stranger</div>
-          </FloatingCard>
-
-          {/* Main headline */}
-          <div className="pl-2">
-            <h1 className="font-lora text-[38px] font-medium leading-[1.25] tracking-[-0.5px] mb-4" style={{ color: 'var(--ink)' }}>
-              Words that<br />
-              <em className="italic" style={{ color: 'var(--tc)' }}>deserve</em> to be<br />
-              heard.
-            </h1>
-            <p className="text-[14px] leading-[1.75] max-w-[280px]" style={{ color: 'var(--ink-muted)', fontWeight: 300 }}>
-              Write letters to yourself, strangers, or no one. Sometimes the act of writing is enough.
-            </p>
-          </div>
-        </div>
-
-        {/* Bottom tagline */}
-        <div className="text-[11px] font-light" style={{ color: 'var(--ink-muted)' }}>
-          Private · Anonymous · No judgment.
-        </div>
-      </div>
-
-      {/* ── RIGHT PANEL — auth form ──────────────────────────────────────── */}
-      <div className="flex-1 flex items-center justify-center px-5 py-10">
-        <div className="w-full max-w-[400px]">
-
-          {/* Mobile back link */}
-          <div className="lg:hidden mb-5">
-            <a
-              href="https://letterfromheart.com"
-              style={{ display: 'inline-flex', alignItems: 'center', gap: 6, color: 'var(--ink-muted)', textDecoration: 'none', fontSize: 12, fontFamily: '"DM Sans", sans-serif', fontWeight: 400, minHeight: 44, paddingTop: 4, transition: 'color 0.15s' }}
-              onMouseEnter={e => e.currentTarget.style.color = 'var(--tc)'}
-              onMouseLeave={e => e.currentTarget.style.color = 'var(--ink-muted)'}
+            {/* Card */}
+            <div
+              className="rounded-[20px] px-8 py-7"
+              style={{
+                background: 'var(--paper)',
+                border: '0.5px solid rgba(40,3,15,0.1)',
+                boxShadow: '0 16px 48px rgba(40,3,15,0.09)',
+              }}
             >
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M19 12H5M12 5l-7 7 7 7"/>
-              </svg>
-              Back
-            </a>
-          </div>
-
-          {/* Mobile logo */}
-          <div className="lg:hidden text-center mb-8">
-            <img src="/favicon.png" alt="Letter from Heart" style={{ width: 48, height: 48, objectFit: 'contain', margin: '0 auto 14px', borderRadius: 10, filter: 'drop-shadow(0 2px 6px rgba(28,26,23,0.12))' }} />
-            <p className="text-[13px] font-light mt-1" style={{ color: 'var(--ink-muted)' }}>
-              {mode === 'login' ? 'Welcome back.' : 'A place for words that matter.'}
-            </p>
-          </div>
-
-          {/* Card */}
-          <div
-            className="rounded-[20px] px-8 py-7"
-            style={{
-              background: 'var(--paper)',
-              border: '0.5px solid rgba(28,26,23,0.1)',
-              boxShadow: '0 16px 48px rgba(28,26,23,0.09)',
-            }}
-          >
-            {/* Heading */}
-            <div className={`flex items-start justify-between gap-3 ${emailFromUrl && mode === 'signup' ? 'mb-4' : 'mb-6'}`}>
-              <div>
-                <h2 className="font-lora text-[22px] font-medium" style={{ color: 'var(--ink)' }}>
-                  {mode === 'login' ? 'Welcome back' : 'Create account'}
-                </h2>
-                <p className="text-[13px] font-light mt-1" style={{ color: 'var(--ink-muted)' }}>
-                  {mode === 'login' ? 'Sign in to continue writing.' : 'Join and start writing today.'}
-                </p>
+              {/* Heading + Back */}
+              <div className="flex items-start justify-between gap-4 mb-6">
+                <div>
+                  <h1 className="font-lora text-[22px] font-medium" style={{ margin: 0, color: 'var(--ink)', letterSpacing: '-0.02em' }}>
+                    {isSignup ? 'Create account' : 'Welcome back'}
+                  </h1>
+                  <p className="text-[13px] font-light mt-1" style={{ margin: '4px 0 0', color: 'var(--ink-muted)' }}>
+                    {isSignup ? 'Join and start writing today.' : 'Sign in to continue writing.'}
+                  </p>
+                </div>
+                {onBack && (
+                  <button
+                    type="button"
+                    onClick={onBack}
+                    className="flex items-center gap-1.5 flex-shrink-0 px-3.5 py-2 rounded-[10px] font-sans text-[13px] cursor-pointer transition-colors duration-150"
+                    style={{ background: 'var(--cream)', border: '1px solid rgba(40,3,15,0.1)', color: 'var(--ink-muted)' }}
+                    onMouseEnter={e => e.currentTarget.style.color = 'var(--ink)'}
+                    onMouseLeave={e => e.currentTarget.style.color = 'var(--ink-muted)'}
+                  >
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                    Back
+                  </button>
+                )}
               </div>
-              <a
-                href="https://letterfromheart.com"
-                className="flex-shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-[10px] transition-all duration-150"
-                style={{
-                  color: 'var(--ink-muted)',
-                  textDecoration: 'none',
-                  fontSize: 11.5,
-                  fontFamily: '"DM Sans", sans-serif',
-                  fontWeight: 400,
-                  border: '0.5px solid rgba(28,26,23,0.12)',
-                  background: 'var(--cream)',
-                  marginTop: 3,
-                }}
-                onMouseEnter={e => { e.currentTarget.style.color = 'var(--tc)'; e.currentTarget.style.borderColor = 'rgba(196,99,58,0.3)'; e.currentTarget.style.background = 'rgba(196,99,58,0.04)' }}
-                onMouseLeave={e => { e.currentTarget.style.color = 'var(--ink-muted)'; e.currentTarget.style.borderColor = 'rgba(28,26,23,0.12)'; e.currentTarget.style.background = 'var(--cream)' }}
-              >
-                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M19 12H5M12 5l-7 7 7 7"/>
-                </svg>
-                Back
-              </a>
-            </div>
 
-            {/* Email-link contextual banner */}
-            {(replyFromUrl || (emailFromUrl && mode === 'signup')) && (
-              <div className="mb-5" style={{
-                padding: '11px 14px',
-                borderRadius: 12,
-                background: 'rgba(196,99,58,0.06)',
-                border: '1px solid rgba(196,99,58,0.18)',
-                display: 'flex',
-                alignItems: 'flex-start',
-                gap: 9,
-              }}>
-                <span style={{ fontSize: 15, flexShrink: 0, marginTop: 1 }}>💌</span>
-                <p style={{ margin: 0, fontSize: 12.5, lineHeight: 1.6, color: 'var(--ink)', fontFamily: '"DM Sans", sans-serif' }}>
-                  {replyFromUrl
-                    ? 'Someone sent you a letter. Sign in to read it — or create an account if you\'re new.'
-                    : 'Someone wrote you a letter. Create an account to read it and reply.'}
-                </p>
-              </div>
-            )}
-
-            {/* Mode switcher */}
-            <div className="flex gap-1 p-1 rounded-[11px] mb-6" style={{ background: 'var(--cream)' }}>
-              {['login', 'signup'].map(m => (
-                <button
-                  key={m}
-                  onClick={() => switchMode(m)}
-                  className="flex-1 py-2 rounded-[9px] font-sans text-[13px] font-medium cursor-pointer transition-all duration-200 border-none capitalize"
-                  style={mode === m
-                    ? { background: 'var(--ink)', color: 'var(--cream)', boxShadow: '0 2px 8px rgba(28,26,23,0.15)' }
-                    : { background: 'transparent', color: 'var(--ink-muted)' }}
-                >
-                  {m === 'login' ? 'Log In' : 'Sign Up'}
-                </button>
-              ))}
-            </div>
-
-            <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-              {mode === 'signup' && (
-                <FieldInput label="Your name" value={name} onChange={setName} placeholder="Your name" icon={<IconPerson />} />
+              {/* Contextual banners */}
+              {hasDraft && isSignup && (
+                <div className="mb-5" style={{ padding: '11px 14px', borderRadius: 12, background: 'var(--lemon)', fontSize: 13, lineHeight: 1.55, color: 'var(--ink)' }}>
+                  Your letter is saved. Create your account and we’ll take you straight back to it.
+                </div>
               )}
-              <FieldInput label="Email" type="email" value={email} onChange={setEmail} placeholder="you@example.com" icon={<IconMail />} />
+              {replyFromUrl && (
+                <div className="mb-5" style={{ padding: '11px 14px', borderRadius: 12, background: 'var(--lemon)', fontSize: 13, lineHeight: 1.55, color: 'var(--ink)' }}>
+                  Someone sent you a letter. Log in to read it, or create an account if you're new.
+                </div>
+              )}
+              {emailFromUrl && isSignup && !replyFromUrl && (
+                <div className="mb-5" style={{ padding: '11px 14px', borderRadius: 12, background: 'var(--lemon)', fontSize: 13, lineHeight: 1.55, color: 'var(--ink)' }}>
+                  Someone wrote you a letter. Create an account to read it and write back.
+                </div>
+              )}
 
-              {/* Password */}
-              <div className="flex flex-col gap-1">
+              {/* Mode switcher */}
+              <div className="flex gap-1 p-1 rounded-[11px] mb-6" style={{ background: 'var(--cream)' }} role="tablist" aria-label="Log in or sign up">
+                {['login', 'signup'].map(m => (
+                  <button
+                    key={m}
+                    type="button"
+                    role="tab"
+                    aria-selected={mode === m}
+                    onClick={() => { if (mode !== m) switchMode(m) }}
+                    className="flex-1 py-2 rounded-[9px] font-sans text-[13px] font-medium cursor-pointer transition-all duration-200 border-none"
+                    style={mode === m
+                      ? { background: 'var(--ink)', color: 'var(--cream)', boxShadow: '0 2px 8px rgba(40,3,15,0.15)' }
+                      : { background: 'transparent', color: 'var(--ink-muted)' }}
+                  >
+                    {m === 'login' ? 'Log In' : 'Sign Up'}
+                  </button>
+                ))}
+              </div>
+
+              <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+                {isSignup && (
+                  <FieldInput label="Your name" value={name} onChange={setName} placeholder="First name is fine" autoComplete="given-name" icon={<IconPerson />} />
+                )}
+                <FieldInput label="Email" type="email" value={email} onChange={setEmail} placeholder="you@example.com" autoComplete="email" icon={<IconMail />} />
                 <PasswordInput
                   label="Password"
                   value={password}
                   onChange={setPassword}
-                  placeholder={mode === 'signup' ? 'At least 6 characters' : 'Your password'}
+                  placeholder={isSignup ? 'At least 6 characters' : 'Your password'}
+                  autoComplete={isSignup ? 'new-password' : 'current-password'}
                 />
-                {mode === 'signup' && (
-                  <span className="text-[10px] font-light" style={{ color: 'var(--ink-muted)' }}>
-                    Minimum 6 characters
-                  </span>
+
+                {isSignup && (
+                  <div role="group" aria-label="How do you want to use Letter from Heart?" className="flex flex-col gap-1.5">
+                    <span className={FIELD_LABEL} style={{ color: 'var(--ink-muted)' }}>I want to…</span>
+                    <div className="flex gap-1 p-1 rounded-[11px]" style={{ background: 'var(--cream)' }}>
+                      {ROLES.map(r => {
+                        const active = role === r.id
+                        return (
+                          <button key={r.id} type="button" onClick={() => setRole(r.id)} aria-pressed={active} title={r.desc}
+                            className="flex-1 py-2 px-1 rounded-[9px] font-sans text-[13px] font-medium cursor-pointer transition-all duration-200 border-none"
+                            style={active
+                              ? { background: 'var(--ink)', color: 'var(--cream)', boxShadow: '0 2px 8px rgba(40,3,15,0.15)' }
+                              : { background: 'transparent', color: 'var(--ink-muted)' }}>
+                            <span className="flex flex-col items-center" style={{ gap: 1, lineHeight: 1.25 }}>
+                              {r.short}
+                              {r.recommended && <span style={{ fontSize: 10, fontWeight: 400, opacity: 0.75 }}>Recommended</span>}
+                            </span>
+                          </button>
+                        )
+                      })}
+                    </div>
+                    <span className="text-[12px] font-light" style={{ color: 'var(--ink-muted)', lineHeight: 1.45 }}>{ROLES.find(r => r.id === role)?.desc}</span>
+                  </div>
                 )}
+
+                {isSignup && (
+                  <div className="flex flex-col gap-1.5">
+                    <span className={FIELD_LABEL} style={{ color: 'var(--ink-muted)' }}>
+                      Where did you hear about us? <span style={{ textTransform: 'none', letterSpacing: 0, fontWeight: 400 }}>(optional)</span>
+                    </span>
+                    <select
+                      value={source}
+                      onChange={e => { setSource(e.target.value); setOtherSource('') }}
+                      aria-label="Where did you hear about us?"
+                      style={{
+                        width: '100%', padding: '11px 36px 11px 14px', borderRadius: 10, boxSizing: 'border-box',
+                        background: 'var(--cream)', border: '1px solid rgba(40,3,15,0.14)',
+                        fontFamily: '"General Sans", sans-serif', fontSize: 14, color: source ? 'var(--ink)' : 'var(--ink-muted)',
+                        outline: 'none', cursor: 'pointer', appearance: 'none',
+                        backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2328030F' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")`,
+                        backgroundRepeat: 'no-repeat', backgroundPosition: 'right 14px center',
+                      }}
+                    >
+                      <option value="">Choose one</option>
+                      {['Instagram', 'TikTok', 'Twitter (X)', 'Friend / Referral', 'Google Search', 'LinkedIn', 'Other'].map(opt => (
+                        <option key={opt} value={opt}>{opt}</option>
+                      ))}
+                    </select>
+                    {source === 'Other' && (
+                      <FieldInput label="" value={otherSource} onChange={setOtherSource} placeholder="Tell us where" />
+                    )}
+                  </div>
+                )}
+
+                {error && (
+                  <div role="alert" className="text-[13px] px-3 py-2.5 rounded-[9px] font-sans" style={{ background: 'var(--warm)', color: 'var(--ink)' }}>
+                    {error}
+                  </div>
+                )}
+
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className="w-full py-[13px] rounded-pill font-sans text-[14px] font-medium border-none cursor-pointer transition-all duration-200 hover:-translate-y-px disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 mt-1"
+                  style={{ background: 'var(--ink)', color: 'var(--cream)', boxShadow: '0 4px 14px rgba(40,3,15,0.18)' }}
+                >
+                  {loading && (
+                    <svg className="animate-spin" width="14" height="14" viewBox="0 0 24 24" fill="none">
+                      <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="3" strokeOpacity="0.25"/>
+                      <path d="M12 2a10 10 0 0 1 10 10" stroke="currentColor" strokeWidth="3" strokeLinecap="round"/>
+                    </svg>
+                  )}
+                  {loading
+                    ? (isSignup ? 'Creating your account…' : 'Logging in…')
+                    : (isSignup ? 'Create Account →' : 'Log In →')}
+                </button>
+
+                <p className="text-center text-[12px] font-light" style={{ margin: '4px 0 0', color: 'var(--ink-muted)' }}>
+                  {isSignup ? '🔒 Your information is private and securely protected.' : '🔐 Secure login. Your data is protected.'}
+                </p>
+              </form>
+
+              {/* OR divider */}
+              <div className="flex items-center gap-3 my-4">
+                <div className="flex-1 h-px" style={{ background: 'rgba(40,3,15,0.1)' }} />
+                <span className="text-[12px] font-light tracking-wide" style={{ color: 'var(--ink-muted)' }}>or</span>
+                <div className="flex-1 h-px" style={{ background: 'rgba(40,3,15,0.1)' }} />
               </div>
 
-              {/* Confirm password — signup only */}
-              {mode === 'signup' && (
-                <PasswordInput
-                  label="Confirm Password"
-                  value={confirmPassword}
-                  onChange={setConfirmPassword}
-                  placeholder="Re-enter your password"
-                />
-              )}
-
-              {/* Account type selector — signup only */}
-              {mode === 'signup' && (
-                <div>
-                  <div className="text-[11px] uppercase tracking-[1.2px] font-medium mb-2.5" style={{ color: 'var(--ink-muted)' }}>
-                    How do you want to use this?
-                  </div>
-                  <div className="flex flex-col gap-2">
-                    {ROLES.map(r => {
-                      const active = role === r.id
-                      return (
-                        <button
-                          key={r.id}
-                          type="button"
-                          onClick={() => setRole(r.id)}
-                          className="flex items-start gap-3 px-4 py-3 rounded-[11px] text-left cursor-pointer border-none outline-none transition-all duration-200"
-                          style={{
-                            background: active ? 'rgba(196,99,58,0.06)' : r.recommended ? 'rgba(196,99,58,0.02)' : 'var(--cream)',
-                            border: `1px solid ${active ? 'var(--tc)' : r.recommended ? 'rgba(196,99,58,0.22)' : 'rgba(28,26,23,0.1)'}`,
-                            boxShadow: active ? '0 0 0 3px rgba(196,99,58,0.07)' : 'none',
-                          }}
-                        >
-                          <span className="text-[17px] flex-shrink-0 mt-0.5">{r.icon}</span>
-                          <div className="flex-1">
-                            <div className="flex items-center gap-2 flex-wrap">
-                              <span className="text-[13px] font-medium font-sans" style={{ color: active ? 'var(--tc)' : 'var(--ink)' }}>
-                                {r.label}
-                              </span>
-                              {r.recommended && (
-                                <span
-                                  className="text-[9.5px] font-medium font-sans uppercase tracking-[0.6px] px-[7px] py-[2px] rounded-full flex-shrink-0"
-                                  style={{
-                                    background: active ? 'rgba(196,99,58,0.14)' : 'rgba(196,99,58,0.09)',
-                                    color: 'var(--tc)',
-                                  }}
-                                >
-                                  Recommended
-                                </span>
-                              )}
-                            </div>
-                            <div className="text-[11px] font-light mt-0.5" style={{ color: 'var(--ink-muted)' }}>{r.desc}</div>
-                          </div>
-                          {active && (
-                            <span className="ml-auto flex-shrink-0 w-4 h-4 rounded-full flex items-center justify-center mt-1" style={{ background: 'var(--tc)' }}>
-                              <svg width="8" height="8" viewBox="0 0 8 8" fill="none">
-                                <path d="M1.5 4L3.5 6L6.5 2" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-                              </svg>
-                            </span>
-                          )}
-                        </button>
-                      )
-                    })}
-                  </div>
-                </div>
-              )}
-
-              {/* Where did you hear about us — signup only */}
-              {mode === 'signup' && (
-                <div className="flex flex-col gap-1.5">
-                  <span className="text-[11px] uppercase tracking-[1.2px] font-medium" style={{ color: 'var(--ink-muted)' }}>
-                    Where did you hear about us?
-                  </span>
-                  <select
-                    value={source}
-                    onChange={e => { setSource(e.target.value); setOtherSource('') }}
-                    style={{
-                      width: '100%', padding: '11px 14px', borderRadius: 10,
-                      background: 'var(--cream)', border: `1px solid ${source ? 'var(--tc)' : 'rgba(28,26,23,0.14)'}`,
-                      fontFamily: '"DM Sans", sans-serif', fontSize: 14, color: source ? 'var(--ink)' : 'rgba(28,26,23,0.4)',
-                      outline: 'none', cursor: 'pointer', appearance: 'none',
-                      backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%231C1A17' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")`,
-                      backgroundRepeat: 'no-repeat', backgroundPosition: 'right 14px center',
-                      boxShadow: source ? '0 0 0 3px rgba(196,99,58,0.08)' : 'none',
-                      transition: 'border 0.2s, box-shadow 0.2s',
-                    }}
-                  >
-                    <option value="" disabled>Select an option</option>
-                    {['Instagram', 'Twitter (X)', 'Friend / Referral', 'Google Search', 'LinkedIn', 'Other'].map(opt => (
-                      <option key={opt} value={opt}>{opt}</option>
-                    ))}
-                  </select>
-                  {source === 'Other' && (
-                    <input
-                      type="text"
-                      value={otherSource}
-                      onChange={e => setOtherSource(e.target.value)}
-                      placeholder="Please specify"
-                      style={{
-                        width: '100%', padding: '11px 14px', borderRadius: 10,
-                        background: 'var(--cream)', border: '1px solid rgba(28,26,23,0.14)',
-                        fontFamily: '"DM Sans", sans-serif', fontSize: 14, color: 'var(--ink)',
-                        outline: 'none', transition: 'border 0.2s, box-shadow 0.2s',
-                        boxSizing: 'border-box',
-                      }}
-                      onFocus={e => { e.target.style.border = '1px solid var(--tc)'; e.target.style.boxShadow = '0 0 0 3px rgba(196,99,58,0.08)' }}
-                      onBlur={e => { e.target.style.border = '1px solid rgba(28,26,23,0.14)'; e.target.style.boxShadow = 'none' }}
-                    />
-                  )}
-                </div>
-              )}
-
-              {error && (
-                <div
-                  className="text-[12px] px-3 py-2.5 rounded-[9px] font-sans"
-                  style={{ background: 'rgba(196,99,58,0.07)', color: 'var(--tc)', border: '0.5px solid rgba(196,99,58,0.2)' }}
-                >
-                  {error}
-                </div>
-              )}
-
-              <button
-                type="submit"
-                disabled={loading}
-                className="w-full py-[13px] rounded-pill font-sans text-[14px] font-medium border-none cursor-pointer transition-all duration-200 hover:-translate-y-px disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 mt-1"
-                style={{ background: 'var(--ink)', color: 'var(--cream)', boxShadow: '0 4px 14px rgba(28,26,23,0.18)' }}
-              >
-                {loading && (
-                  <svg className="animate-spin" width="14" height="14" viewBox="0 0 24 24" fill="none">
-                    <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="3" strokeOpacity="0.25"/>
-                    <path d="M12 2a10 10 0 0 1 10 10" stroke="currentColor" strokeWidth="3" strokeLinecap="round"/>
-                  </svg>
-                )}
-                {loading
-                  ? (mode === 'login' ? 'Logging in…' : 'Creating account…')
-                  : (mode === 'login' ? 'Log In →' : 'Create Account →')}
-              </button>
-
-              <p className="text-center text-[11px] font-light mt-2" style={{ color: 'var(--ink-muted)' }}>
-                {mode === 'signup' ? '🔒 Your information is private and securely protected.' : '🔐 Secure login. Your data is protected.'}
-              </p>
-
-            </form>
-
-            {/* ── OR divider ── */}
-            <div className="flex items-center gap-3 my-4">
-              <div className="flex-1 h-px" style={{ background: 'rgba(28,26,23,0.1)' }} />
-              <span className="text-[11px] font-light tracking-wide" style={{ color: 'var(--ink-muted)' }}>or</span>
-              <div className="flex-1 h-px" style={{ background: 'rgba(28,26,23,0.1)' }} />
+              <GoogleLoginBtn mode={mode} />
             </div>
 
-            {/* Google button — mode-aware */}
-            <GoogleLoginBtn mode={mode} />
-
-          </div>
-
-          <p className="text-center text-[11px] font-light mt-5 leading-[1.6]" style={{ color: 'var(--ink-muted)' }}>
-            Your letters stay private. No ads. No judgment.
-          </p>
-
-          {/* Terms link */}
-          <div className="text-center mt-3">
-            <button
-              type="button"
-              onClick={() => setTermsOpen(true)}
-              className="text-[11px] font-light border-none bg-transparent cursor-pointer transition-colors duration-150 underline underline-offset-2"
-              style={{ color: 'var(--ink-muted)', textDecorationColor: 'rgba(28,26,23,0.25)' }}
-              onMouseEnter={e => e.currentTarget.style.color = 'var(--tc)'}
-              onMouseLeave={e => e.currentTarget.style.color = 'var(--ink-muted)'}
-            >
-              View Terms &amp; Conditions
-            </button>
+            <p className="text-center text-[12px] font-light leading-[1.6]" style={{ margin: '20px 0 0', color: 'var(--ink-muted)' }}>
+              Your letters stay private. No ads. No judgment.
+            </p>
+            <div className="text-center mt-3">
+              <button
+                type="button"
+                onClick={() => setTermsOpen(true)}
+                className="text-[12px] font-light border-none bg-transparent cursor-pointer transition-colors duration-150 underline underline-offset-2"
+                style={{ color: 'var(--ink-muted)', textDecorationColor: 'rgba(40,3,15,0.25)' }}
+                onMouseEnter={e => e.currentTarget.style.color = 'var(--ink)'}
+                onMouseLeave={e => e.currentTarget.style.color = 'var(--ink-muted)'}
+              >
+                View Terms &amp; Conditions
+              </button>
+            </div>
           </div>
         </div>
       </div>
 
-      {/* Terms modal */}
+      {/* ── LEFT — lemon illustration panel (below form on mobile) ─────── */}
+      <AuthIllustrationPanel />
+
       {termsOpen && <TermsModal onClose={() => setTermsOpen(false)} />}
     </div>
   )

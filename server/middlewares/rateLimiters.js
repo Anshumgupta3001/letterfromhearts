@@ -1,5 +1,9 @@
 import rateLimit from 'express-rate-limit'
 
+// Local `npm run dev` sets LFH_LOCAL_DEV=1 so limits never block testing.
+// Production runs `npm start`, which keeps every limit on.
+const skip = () => process.env.LFH_LOCAL_DEV === '1'
+
 // ── Auth — strict ─────────────────────────────────────────────────────────────
 // Applied only to POST /signup and POST /login (not Google OAuth redirects).
 export const authLimiter = rateLimit({
@@ -7,6 +11,7 @@ export const authLimiter = rateLimit({
   max:      20,
   standardHeaders: true,
   legacyHeaders:   false,
+  skip,
   message: { error: 'Too many authentication attempts. Please wait before trying again.' },
 })
 
@@ -19,6 +24,7 @@ export const apiLimiter = rateLimit({
   max:      600,
   standardHeaders: true,
   legacyHeaders:   false,
+  skip,
   message: { error: 'Too many requests. Please try again in a moment.' },
 })
 
@@ -29,6 +35,7 @@ export const sendEmailLimiter = rateLimit({
   max:      15,
   standardHeaders: true,
   legacyHeaders:   false,
+  skip,
   message: { error: 'Too many emails sent. Please wait before sending more.' },
 })
 
@@ -38,6 +45,7 @@ export const reportReadLimiter = rateLimit({
   max:      300,
   standardHeaders: true,
   legacyHeaders:   false,
+  skip,
   message: { error: 'Too many requests. Please try again later.' },
 })
 
@@ -47,5 +55,6 @@ export const reportWriteLimiter = rateLimit({
   max:      20,
   standardHeaders: true,
   legacyHeaders:   false,
+  skip,
   message: { error: 'Too many report submissions. Please slow down.' },
 })

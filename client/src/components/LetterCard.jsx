@@ -3,47 +3,17 @@ import { statusConfig } from '../data/mockData'
 
 // ── Mood emoji map ────────────────────────────────────────────────────────────
 const MOOD_EMOJI = {
-  vent: '🌧️', joy: '🌟', love: '💌',
-  grief: '🕯️', gratitude: '🌿', longing: '🌙', anger: '🔥',
+  vent: '#755760', joy: '#C9BF2E', love: '#B5677F',
+  grief: '#588F60', gratitude: '#194B22', longing: '#33557F', anger: '#B85450',
 }
 
 // ── Card config per type ──────────────────────────────────────────────────────
 const CARD_CFG = {
-  personal: {
-    accent: 'linear-gradient(180deg, var(--tc) 0%, var(--gold) 100%)',
-    label: 'Personal',
-    labelBg: 'rgba(196,99,58,0.08)',
-    labelColor: 'var(--tc)',
-    labelBorder: 'rgba(196,99,58,0.2)',
-  },
-  stranger: {
-    accent: 'linear-gradient(180deg, var(--sage) 0%, var(--gold) 100%)',
-    label: 'Caring Stranger',
-    labelBg: 'rgba(122,158,142,0.1)',
-    labelColor: 'var(--sage)',
-    labelBorder: 'rgba(122,158,142,0.25)',
-  },
-  received: {
-    accent: 'linear-gradient(180deg, var(--purple) 0%, var(--tc) 100%)',
-    label: 'For You',
-    labelBg: 'rgba(139,126,200,0.1)',
-    labelColor: 'var(--purple)',
-    labelBorder: 'rgba(139,126,200,0.25)',
-  },
-  sent: {
-    accent: 'linear-gradient(180deg, var(--gold) 0%, var(--ink-muted) 100%)',
-    label: 'Sent',
-    labelBg: 'rgba(201,168,76,0.1)',
-    labelColor: 'var(--gold)',
-    labelBorder: 'rgba(201,168,76,0.28)',
-  },
-  read: {
-    accent: 'linear-gradient(180deg, var(--purple) 0%, var(--gold) 100%)',
-    label: 'Listener Read',
-    labelBg: 'rgba(139,126,200,0.1)',
-    labelColor: 'var(--purple)',
-    labelBorder: 'rgba(139,126,200,0.25)',
-  },
+  personal: { accent: 'none', label: 'Personal',        labelBg: '#FBF582', labelColor: '#28030F', labelBorder: '#FBF582' },
+  stranger: { accent: 'none', label: 'Caring stranger', labelBg: '#E3EEE4', labelColor: '#194B22', labelBorder: '#E3EEE4' },
+  received: { accent: 'none', label: 'For you',         labelBg: '#F0DFD1', labelColor: '#28030F', labelBorder: '#F0DFD1' },
+  sent:     { accent: 'none', label: 'Sent',            labelBg: '#E4EAF1', labelColor: '#33557F', labelBorder: '#E4EAF1' },
+  read:     { accent: 'none', label: 'Listener read',   labelBg: '#F0DFD1', labelColor: '#28030F', labelBorder: '#F0DFD1' },
 }
 
 function relativeTime(dateStr) {
@@ -65,19 +35,19 @@ function Btn({ label, onClick, danger }) {
       onMouseLeave={() => setHov(false)}
       style={{
         display: 'inline-flex', alignItems: 'center', gap: 5,
-        height: 36, padding: '0 14px', borderRadius: 10,
-        fontSize: 12.5, fontWeight: 500, cursor: 'pointer',
-        fontFamily: '"DM Sans", sans-serif', transition: 'all 0.15s',
+        height: 38, padding: '0 14px', borderRadius: 8,
+        fontSize: 13, fontWeight: 500, cursor: 'pointer',
+        fontFamily: '"General Sans", sans-serif', transition: 'all 0.15s',
         ...(danger
           ? {
-              background: hov ? 'var(--tc)' : 'transparent',
-              color: hov ? '#fff' : 'var(--tc)',
-              border: `1.5px solid ${hov ? 'var(--tc)' : '#f5d4ce'}`,
+              background: hov ? '#B83232' : '#FFFFFF',
+              color: hov ? '#fff' : '#B83232',
+              border: `1px solid ${hov ? '#B83232' : '#EBC9C9'}`,
             }
           : {
-              background: hov ? '#fef9f2' : 'transparent',
-              color: hov ? 'var(--gold)' : 'var(--ink-soft)',
-              border: `1.5px solid ${hov ? 'var(--gold)' : '#E0D4BC'}`,
+              background: hov ? '#F9F4F1' : '#FFFFFF',
+              color: 'var(--ink)',
+              border: `1px solid ${hov ? 'var(--ink)' : '#D4C4C9'}`,
             }
         ),
       }}
@@ -130,24 +100,23 @@ export default function LetterCard({ letter, onOpen, onEdit, onDelete }) {
       onMouseLeave={() => setHov(false)}
       style={{
         background: '#fff',
-        borderRadius: 24,
-        border: '1px solid #f1f1f1',
+        borderRadius: 16,
+        border: '1px solid #EFE7E2',
         overflow: 'hidden',
         position: 'relative',
         transform: hov ? 'translateY(-2px)' : 'translateY(0)',
-        boxShadow: hov ? '0 10px 28px rgba(0,0,0,0.06)' : '0 4px 20px rgba(0,0,0,0.04)',
+        boxShadow: hov ? '0 10px 28px rgba(40,3,15,0.06)' : 'none',
         transition: 'all 0.2s ease',
       }}
     >
       {/* Left accent bar */}
       <div style={{
         position: 'absolute', left: 0, top: 0, bottom: 0, width: 4,
-        background: cfg.accent,
-      }} />
+        background: cfg.accent, display: 'none' }} />
 
       {/* Clickable body */}
       <div
-        style={{ padding: '20px 20px 0 26px', cursor: 'pointer' }}
+        style={{ padding: '22px 22px 0 22px', cursor: 'pointer' }}
         onClick={() => onOpen?.(letter)}
       >
         {/* TOP META ROW */}
@@ -157,10 +126,10 @@ export default function LetterCard({ letter, onOpen, onEdit, onDelete }) {
         }}>
           {/* Left: identity / info */}
           <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 7, minWidth: 0 }}>
-            {moodEmoji && <span style={{ fontSize: 15, lineHeight: 1 }}>{moodEmoji}</span>}
+            {moodEmoji && <span aria-hidden="true" style={{ width: 8, height: 8, borderRadius: '50%', background: moodEmoji, flexShrink: 0 }} />}
             {withLabel && (
               <span style={{
-                fontFamily: '"DM Sans", sans-serif', fontSize: 13, fontWeight: 500,
+                fontFamily: '"General Sans", sans-serif', fontSize: 13, fontWeight: 500,
                 color: 'var(--ink-soft)', overflow: 'hidden', textOverflow: 'ellipsis',
                 whiteSpace: 'nowrap', maxWidth: 160,
               }}>
@@ -168,9 +137,9 @@ export default function LetterCard({ letter, onOpen, onEdit, onDelete }) {
               </span>
             )}
             <span style={{
-              display: 'inline-flex', alignItems: 'center', fontSize: 11,
-              padding: '4px 10px', borderRadius: 999, fontWeight: 500,
-              fontFamily: '"DM Sans", sans-serif', flexShrink: 0,
+              display: 'inline-flex', alignItems: 'center', fontSize: 12,
+              padding: '4px 10px', borderRadius: 6, fontWeight: 500,
+              fontFamily: '"General Sans", sans-serif', flexShrink: 0,
               background: cfg.labelBg, color: cfg.labelColor, border: `1px solid ${cfg.labelBorder}`,
             }}>
               {cfg.label}
@@ -179,40 +148,40 @@ export default function LetterCard({ letter, onOpen, onEdit, onDelete }) {
 
           {/* Right: status / date */}
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 5, flexShrink: 0 }}>
-            <span style={{ fontSize: 11.5, color: 'var(--ink-muted)', fontFamily: '"DM Sans", sans-serif' }}>
+            <span style={{ fontSize: 12, color: 'var(--ink-muted)', fontFamily: '"General Sans", sans-serif' }}>
               {ago}
             </span>
             {isSent && (
               <span style={{
-                display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 11,
-                padding: '4px 10px', borderRadius: 999, fontWeight: 500,
-                fontFamily: '"DM Sans", sans-serif',
-                background: hasOpens ? 'rgba(122,158,142,0.1)' : 'rgba(28,26,23,0.05)',
+                display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 12,
+                padding: '4px 10px', borderRadius: 6, fontWeight: 500,
+                fontFamily: '"General Sans", sans-serif',
+                background: hasOpens ? 'rgba(88,143,96,0.1)' : 'rgba(40,3,15,0.05)',
                 color: hasOpens ? 'var(--sage)' : 'var(--ink-muted)',
-                border: `1px solid ${hasOpens ? 'rgba(122,158,142,0.25)' : 'rgba(28,26,23,0.1)'}`,
+                border: `1px solid ${hasOpens ? 'rgba(88,143,96,0.25)' : 'rgba(40,3,15,0.1)'}`,
               }}>
-                {hasOpens ? `👁 Opened${uniqueOpens > 1 ? ` by ${uniqueOpens}` : ''}` : '· Unread'}
+                {hasOpens ? `Opened${uniqueOpens > 1 ? ` by ${uniqueOpens}` : ''}` : 'Unread'}
               </span>
             )}
             {isStranger && (
               <span style={{
-                display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 11,
-                padding: '4px 10px', borderRadius: 999, fontWeight: 500,
-                fontFamily: '"DM Sans", sans-serif',
-                background: (letter.isClaimed || letter.isRead) ? 'rgba(139,126,200,0.1)' : 'rgba(28,26,23,0.04)',
+                display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 12,
+                padding: '4px 10px', borderRadius: 6, fontWeight: 500,
+                fontFamily: '"General Sans", sans-serif',
+                background: (letter.isClaimed || letter.isRead) ? 'rgba(51,85,127,0.1)' : 'rgba(40,3,15,0.04)',
                 color: (letter.isClaimed || letter.isRead) ? 'var(--purple)' : 'var(--ink-muted)',
-                border: `1px solid ${(letter.isClaimed || letter.isRead) ? 'rgba(139,126,200,0.25)' : 'rgba(28,26,23,0.1)'}`,
+                border: `1px solid ${(letter.isClaimed || letter.isRead) ? 'rgba(51,85,127,0.25)' : 'rgba(40,3,15,0.1)'}`,
               }}>
-                {(letter.isClaimed || letter.isRead) ? '✓ Heard' : '· Waiting'}
+                {(letter.isClaimed || letter.isRead) ? 'Heard' : 'Waiting'}
               </span>
             )}
             {isReceived && (
               <span style={{
-                display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 11,
-                padding: '4px 10px', borderRadius: 999, fontWeight: 500,
-                fontFamily: '"DM Sans", sans-serif',
-                background: 'rgba(139,126,200,0.08)', color: 'var(--purple)',
-                border: '1px solid rgba(139,126,200,0.2)',
+                display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 12,
+                padding: '4px 10px', borderRadius: 6, fontWeight: 500,
+                fontFamily: '"General Sans", sans-serif',
+                background: 'rgba(51,85,127,0.08)', color: 'var(--purple)',
+                border: '1px solid rgba(51,85,127,0.2)',
               }}>
                 Open &amp; reply →
               </span>
@@ -222,8 +191,8 @@ export default function LetterCard({ letter, onOpen, onEdit, onDelete }) {
 
         {/* SUBJECT */}
         <h3 style={{
-          fontFamily: '"Lora", serif', fontSize: 17, fontWeight: 600,
-          color: 'var(--ink)', lineHeight: 1.3, letterSpacing: '-0.2px',
+          fontFamily: '"Gambetta", serif', fontSize: 22, fontWeight: 400,
+          color: 'var(--ink)', lineHeight: 1.3, letterSpacing: '-0.03em',
           margin: '0 0 10px', wordBreak: 'break-word',
         }}>
           {letter.subject || 'A letter from my heart'}
@@ -231,7 +200,7 @@ export default function LetterCard({ letter, onOpen, onEdit, onDelete }) {
 
         {/* MESSAGE PREVIEW */}
         <p style={{
-          fontFamily: 'Lora, serif', fontStyle: 'italic', fontSize: 14,
+          fontFamily: '"General Sans", sans-serif', fontSize: 14,
           color: 'var(--ink-muted)', lineHeight: 1.8, margin: 0,
           display: '-webkit-box',
           WebkitLineClamp: expanded ? 'unset' : 4,
@@ -247,8 +216,8 @@ export default function LetterCard({ letter, onOpen, onEdit, onDelete }) {
             onClick={e => { e.stopPropagation(); setExpanded(v => !v) }}
             style={{
               background: 'none', border: 'none', padding: '4px 0', marginTop: 4,
-              fontSize: 12.5, fontWeight: 500, cursor: 'pointer',
-              fontFamily: '"DM Sans", sans-serif', color: cfg.labelColor, opacity: 0.85,
+              fontSize: 13, fontWeight: 500, cursor: 'pointer',
+              fontFamily: '"General Sans", sans-serif', color: cfg.labelColor, opacity: 0.85,
             }}
           >
             {expanded ? 'Show less' : 'Read more'}
@@ -259,26 +228,26 @@ export default function LetterCard({ letter, onOpen, onEdit, onDelete }) {
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, margin: '12px 0 20px' }}>
           {letter.isEdited && (
             <span style={{
-              display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 11,
-              padding: '4px 10px', borderRadius: 999, fontWeight: 500,
-              fontFamily: '"DM Sans", sans-serif',
-              background: 'rgba(201,168,76,0.1)', color: 'var(--gold)',
-              border: '1px solid rgba(201,168,76,0.28)',
-            }}>✏ Edited</span>
+              display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 12,
+              padding: '4px 10px', borderRadius: 6, fontWeight: 500,
+              fontFamily: '"General Sans", sans-serif',
+              background: 'rgba(117,87,96,0.1)', color: 'var(--gold)',
+              border: '1px solid rgba(117,87,96,0.28)',
+            }}>Edited</span>
           )}
           {isStranger && letter.replyCount > 0 && (
             <span style={{
-              display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 11,
-              padding: '4px 10px', borderRadius: 999, fontWeight: 500,
-              fontFamily: '"DM Sans", sans-serif',
-              background: 'rgba(122,158,142,0.1)', color: 'var(--sage)',
-              border: '1px solid rgba(122,158,142,0.28)',
+              display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 12,
+              padding: '4px 10px', borderRadius: 6, fontWeight: 500,
+              fontFamily: '"General Sans", sans-serif',
+              background: 'rgba(88,143,96,0.1)', color: 'var(--sage)',
+              border: '1px solid rgba(88,143,96,0.28)',
             }}>🌿 {letter.replyCount} {letter.replyCount === 1 ? 'reply' : 'replies'}</span>
           )}
           {isSent && showBreakdown && (
             <>
-              {emailOpens > 0 && <span style={{ fontSize: 11, color: 'var(--ink-muted)', fontFamily: '"DM Sans", sans-serif' }}>📧 {emailOpens} email</span>}
-              {platformOpens > 0 && <span style={{ fontSize: 11, color: 'var(--ink-muted)', fontFamily: '"DM Sans", sans-serif' }}>📱 {platformOpens} app</span>}
+              {emailOpens > 0 && <span style={{ fontSize: 12, color: 'var(--ink-muted)', fontFamily: '"General Sans", sans-serif' }}>{emailOpens} by email</span>}
+              {platformOpens > 0 && <span style={{ fontSize: 12, color: 'var(--ink-muted)', fontFamily: '"General Sans", sans-serif' }}>{platformOpens} in app</span>}
             </>
           )}
         </div>
@@ -290,11 +259,11 @@ export default function LetterCard({ letter, onOpen, onEdit, onDelete }) {
           display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 8,
           padding: '12px 20px 14px',
           borderTop: '1px solid rgba(240,235,228,0.8)',
-          background: 'rgba(253,249,243,0.5)',
+          background: '#FFFFFF',
         }}>
-          <Btn label="✏ Edit" onClick={e => { e.stopPropagation(); onEdit?.(letter) }} />
+          <Btn label="Edit" onClick={e => { e.stopPropagation(); onEdit?.(letter) }} />
           {canDelete && onDelete && (
-            <Btn label="✕ Delete" onClick={e => { e.stopPropagation(); onDelete?.(letter) }} danger />
+            <Btn label="Delete" onClick={e => { e.stopPropagation(); onDelete?.(letter) }} danger />
           )}
         </div>
       )}
@@ -306,8 +275,13 @@ export default function LetterCard({ letter, onOpen, onEdit, onDelete }) {
 
 function MoodDot({ mood, size = 6 }) {
   const colors = {
-    vent: 'var(--ink-soft)', joy: 'var(--gold)', love: 'var(--tc)',
-    grief: 'var(--sage)', gratitude: '#7A6E5C', longing: 'var(--purple)', anger: '#B85450',
+    vent: 'var(--ink-soft)',
+    joy: 'var(--gold)',
+    love: 'var(--tc)',
+    grief: 'var(--sage)',
+    gratitude: '#755760',
+    longing: 'var(--purple)',
+    anger: '#B85450',
   }
   return (
     <span className="rounded-full flex-shrink-0"
@@ -317,8 +291,13 @@ function MoodDot({ mood, size = 6 }) {
 
 function StatusDot({ status }) {
   const colors = {
-    waiting: 'rgba(28,26,23,0.2)', 'new-reply': 'var(--tc)', replied: 'var(--sage)',
-    capsule: 'var(--gold)', burn: 'var(--purple)', direct: 'var(--tc)', closed: 'rgba(28,26,23,0.15)',
+    waiting: 'rgba(40,3,15,0.2)',
+    'new-reply': 'var(--tc)',
+    replied: 'var(--sage)',
+    capsule: 'var(--gold)',
+    burn: 'var(--purple)',
+    direct: 'var(--tc)',
+    closed: 'rgba(40,3,15,0.15)',
   }
   return (
     <span
@@ -342,35 +321,46 @@ export function LegacyLetterCard({ letter, onClick }) {
 
   return (
     <div
-      className={`card-accent mood-${letter.mood} bg-paper rounded-[10px] p-[22px] cursor-pointer transition-all duration-[250ms] hover:-translate-y-0.5 hover:shadow-[0_8px_28px_rgba(28,26,23,0.09)] ${isNewReply ? 'card-new-reply' : ''}`}
-      style={{ border: isNewReply ? '0.5px solid rgba(196,99,58,0.2)' : '0.5px solid rgba(28,26,23,0.08)' }}
+      className={`card-accent mood-${letter.mood} bg-paper rounded-[10px] p-[22px] cursor-pointer transition-all duration-[250ms] hover:-translate-y-0.5 hover:shadow-[0_8px_28px_rgba(40,3,15,0.09)] ${isNewReply ? 'card-new-reply' : ''}`}
+      style={{
+        border: isNewReply ? '0.5px solid rgba(40,3,15,0.2)' : '0.5px solid rgba(40,3,15,0.08)',
+      }}
       onClick={onClick}
     >
       <div className="flex items-center gap-2 mb-[10px] flex-wrap">
-        <span className="text-[10px] px-[9px] py-[3px] rounded-pill font-medium"
-          style={letter.role === 'seeker'
-            ? { background: 'rgba(196,99,58,0.08)', color: 'var(--tc)' }
-            : { background: 'rgba(122,158,142,0.09)', color: 'var(--sage)' }}>
+        <span
+          className="text-[12px] px-[9px] py-[3px] rounded-pill font-medium"
+          style={
+            letter.role === 'seeker'
+              ? { background: 'rgba(40,3,15,0.08)', color: 'var(--tc)' }
+              : { background: 'rgba(88,143,96,0.09)', color: 'var(--sage)' }
+          }
+        >
           {letter.role === 'seeker' ? 'Your letter' : 'You replied'}
         </span>
-        <div className="flex items-center gap-[5px] text-[11px] text-ink-muted tracking-[0.5px] uppercase">
+        <div className="flex items-center gap-[5px] text-[13px] text-ink-muted">
           <MoodDot mood={letter.mood} />
           {letter.moodLabel}
         </div>
-        <span className="text-[11px] text-ink-muted ml-auto">{letter.timeAgo}</span>
+        <span className="text-[12px] text-ink-muted ml-auto">{letter.timeAgo}</span>
       </div>
-      <div className="font-lora text-[16px] font-medium text-ink mb-[6px] tracking-[-0.2px]">{letter.sal}</div>
-      <div className="font-lora text-[13px] italic text-ink-soft leading-[1.65] mb-3 overflow-hidden"
-        style={{ display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical' }}>
+
+      <div className="font-lora text-[16px] font-normal text-ink mb-[6px] tracking-[-0.03em]">{letter.sal}</div>
+      <div
+        className="font-sans text-[13px] text-ink-soft leading-[1.65] mb-3 overflow-hidden"
+        style={{ display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical' }}
+      >
         {letter.exc}
       </div>
       <div className="flex items-center justify-between">
-        <div className="flex items-center gap-[5px] text-[11px] font-medium" style={{ color: statusColor }}>
+        <div className="flex items-center gap-[5px] text-[12px] font-medium" style={{ color: statusColor }}>
           <StatusDot status={letter.status} />
           {statusLabel}
         </div>
-        <div className="w-[26px] h-[26px] rounded-full flex items-center justify-center"
-          style={{ background: 'rgba(28,26,23,0.05)', color: 'var(--ink-soft)' }}>
+        <div
+          className="w-[26px] h-[26px] rounded-full flex items-center justify-center transition-all duration-200 group-hover:bg-ink group-hover:text-cream"
+          style={{ background: 'rgba(40,3,15,0.05)', color: 'var(--ink-soft)' }}
+        >
           <ArrowIcon />
         </div>
       </div>
@@ -381,24 +371,24 @@ export function LegacyLetterCard({ letter, onClick }) {
 export function OpenLetterListCard({ letter, onClick }) {
   return (
     <div
-      className="bg-paper rounded-[10px] px-[18px] py-[20px] cursor-pointer transition-all duration-[220ms] flex items-center gap-[14px] hover:-translate-y-0.5 hover:shadow-[0_6px_20px_rgba(28,26,23,0.08)]"
-      style={{ border: '0.5px solid rgba(28,26,23,0.08)' }}
+      className="bg-paper rounded-[10px] px-[18px] py-[20px] cursor-pointer transition-all duration-[220ms] flex items-center gap-[14px] hover:-translate-y-0.5 hover:shadow-[0_6px_20px_rgba(40,3,15,0.08)]"
+      style={{ border: '0.5px solid rgba(40,3,15,0.08)' }}
       onClick={onClick}
     >
       <div className="flex-1 min-w-0">
         <div className="flex items-center gap-2 mb-[7px]">
-          <div className="flex items-center gap-[5px] text-[11px] text-ink-muted tracking-[0.5px] uppercase">
+          <div className="flex items-center gap-[5px] text-[13px] text-ink-muted">
             <MoodDot mood={letter.mood} size={7} />
             {letter.moodLabel}
           </div>
-          <span className="text-[11px] text-ink-muted ml-auto">{letter.timeAgo}</span>
+          <span className="text-[12px] text-ink-muted ml-auto">{letter.timeAgo}</span>
         </div>
-        <div className="font-lora text-[15px] font-medium text-ink mb-1">{letter.sal}</div>
-        <div className="font-lora text-[12.5px] italic text-ink-soft leading-[1.6] whitespace-nowrap overflow-hidden text-ellipsis">{letter.exc}</div>
+        <div className="font-lora text-[15px] font-normal text-ink mb-1 tracking-[-0.03em]">{letter.sal}</div>
+        <div className="font-sans text-[12.5px] text-ink-soft leading-[1.6] whitespace-nowrap overflow-hidden text-ellipsis">{letter.exc}</div>
       </div>
       <div className="flex-shrink-0 flex flex-col items-end gap-1.5">
-        <div className="text-[10px] text-ink-muted font-light text-right max-w-[130px] leading-[1.4]">"{letter.tone}"</div>
-        <button className="px-[15px] py-[7px] rounded-pill bg-ink text-cream text-[11px] font-medium border-none cursor-pointer font-sans transition-all duration-200 whitespace-nowrap hover:bg-sage">
+        <div className="text-[12px] text-ink-muted font-light text-right max-w-[130px] leading-[1.4]">"{letter.tone}"</div>
+        <button className="px-[15px] py-[7px] rounded-pill bg-ink text-cream text-[12px] font-medium border-none cursor-pointer font-sans transition-all duration-200 whitespace-nowrap hover:bg-sage">
           Reply →
         </button>
       </div>
@@ -409,28 +399,30 @@ export function OpenLetterListCard({ letter, onClick }) {
 export function OpenLetterGridCard({ letter, onClick }) {
   return (
     <div
-      className={`card-accent mood-${letter.mood} bg-paper rounded-[10px] p-[22px] cursor-pointer transition-all duration-[250ms] hover:-translate-y-0.5 hover:shadow-[0_8px_28px_rgba(28,26,23,0.09)]`}
-      style={{ border: '0.5px solid rgba(28,26,23,0.08)' }}
+      className={`card-accent mood-${letter.mood} bg-paper rounded-[10px] p-[22px] cursor-pointer transition-all duration-[250ms] hover:-translate-y-0.5 hover:shadow-[0_8px_28px_rgba(40,3,15,0.09)]`}
+      style={{ border: '0.5px solid rgba(40,3,15,0.08)' }}
       onClick={onClick}
     >
       <div className="flex items-center gap-2 mb-[10px] flex-wrap">
-        <div className="flex items-center gap-[5px] text-[11px] text-ink-muted tracking-[0.5px] uppercase">
+        <div className="flex items-center gap-[5px] text-[13px] text-ink-muted">
           <MoodDot mood={letter.mood} />
           {letter.moodLabel}
         </div>
-        <span className="text-[10px] px-2 py-0.5 rounded-pill" style={{ background: 'rgba(122,158,142,0.09)', color: 'var(--sage)' }}>
+        <span className="text-[12px] px-2 py-0.5 rounded-pill" style={{ background: 'rgba(88,143,96,0.09)', color: 'var(--sage)' }}>
           Anonymous
         </span>
-        <span className="text-[11px] text-ink-muted ml-auto">{letter.timeAgo}</span>
+        <span className="text-[12px] text-ink-muted ml-auto">{letter.timeAgo}</span>
       </div>
-      <div className="font-lora text-[16px] font-medium text-ink mb-[6px]">{letter.sal}</div>
-      <div className="font-lora text-[13px] italic text-ink-soft leading-[1.65] mb-3 overflow-hidden"
-        style={{ display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical' }}>
+      <div className="font-lora text-[16px] font-normal text-ink mb-[6px] tracking-[-0.03em]">{letter.sal}</div>
+      <div
+        className="font-sans text-[13px] text-ink-soft leading-[1.65] mb-3 overflow-hidden"
+        style={{ display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical' }}
+      >
         {letter.exc}
       </div>
       <div className="flex items-center justify-between">
-        <div className="text-[11px] text-ink-muted italic font-light">"{letter.tone}"</div>
-        <div className="w-[26px] h-[26px] rounded-full flex items-center justify-center" style={{ background: 'rgba(28,26,23,0.05)', color: 'var(--ink-soft)' }}>
+        <div className="text-[12px] text-ink-muted italic font-light">"{letter.tone}"</div>
+        <div className="w-[26px] h-[26px] rounded-full flex items-center justify-center" style={{ background: 'rgba(40,3,15,0.05)', color: 'var(--ink-soft)' }}>
           <ArrowIcon />
         </div>
       </div>

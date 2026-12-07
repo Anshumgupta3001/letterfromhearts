@@ -7,8 +7,8 @@ const ACTIONS = [
     desc: 'To yourself, a stranger, or someone you know.',
     page: 'write',
     accent: 'var(--tc)',
-    bg: 'rgba(196,99,58,0.06)',
-    border: 'rgba(196,99,58,0.18)',
+    bg: 'rgba(40,3,15,0.06)',
+    border: 'rgba(40,3,15,0.18)',
   },
   {
     icon: '👂',
@@ -24,9 +24,9 @@ const ACTIONS = [
     title: 'My space',
     desc: 'Your letters, received replies, and connections.',
     page: 'myspace',
-    accent: 'var(--purple, #8B7EC8)',
-    bg: 'rgba(139,126,200,0.06)',
-    border: 'rgba(139,126,200,0.2)',
+    accent: 'var(--purple, #33557F)',
+    bg: 'rgba(51,85,127,0.06)',
+    border: 'rgba(51,85,127,0.2)',
   },
 ]
 
@@ -42,7 +42,7 @@ export default function WelcomePage() {
       {/* Soft blobs */}
       <div
         className="fixed rounded-full pointer-events-none"
-        style={{ width: 400, height: 400, top: -120, right: -100, background: 'rgba(196,99,58,0.05)', filter: 'blur(80px)', zIndex: 0 }}
+        style={{ width: 400, height: 400, top: -120, right: -100, background: 'rgba(40,3,15,0.05)', filter: 'blur(80px)', zIndex: 0 }}
       />
       <div
         className="fixed rounded-full pointer-events-none"
@@ -55,12 +55,12 @@ export default function WelcomePage() {
         <img
           src="/favicon.png"
           alt="Letter from Heart"
-          style={{ width: 52, height: 52, objectFit: 'contain', margin: '0 auto 20px', borderRadius: 14, filter: 'drop-shadow(0 4px 12px rgba(28,26,23,0.12))' }}
+          style={{ width: 52, height: 52, objectFit: 'contain', margin: '0 auto 20px', borderRadius: 14, filter: 'drop-shadow(0 4px 12px rgba(40,3,15,0.12))' }}
         />
 
         {/* Greeting */}
         <h1
-          className="font-lora text-[32px] font-medium leading-[1.25] mb-3"
+          className="font-lora text-[32px] font-normal leading-[1.25] mb-3 tracking-[-0.03em]"
           style={{ color: 'var(--ink)' }}
         >
           Welcome, <em className="italic" style={{ color: 'var(--tc)' }}>{firstName}</em> 🌿
@@ -82,14 +82,14 @@ export default function WelcomePage() {
               style={{
                 background: a.bg,
                 border: `1px solid ${a.border}`,
-                boxShadow: '0 2px 8px rgba(28,26,23,0.04)',
+                boxShadow: '0 2px 8px rgba(40,3,15,0.04)',
               }}
-              onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-1px)'; e.currentTarget.style.boxShadow = '0 6px 20px rgba(28,26,23,0.08)' }}
-              onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 2px 8px rgba(28,26,23,0.04)' }}
+              onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-1px)'; e.currentTarget.style.boxShadow = '0 6px 20px rgba(40,3,15,0.08)' }}
+              onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 2px 8px rgba(40,3,15,0.04)' }}
             >
               <span
                 className="flex-shrink-0 flex items-center justify-center rounded-[12px] text-[20px]"
-                style={{ width: 44, height: 44, background: 'rgba(255,255,255,0.7)', boxShadow: '0 1px 4px rgba(28,26,23,0.08)' }}
+                style={{ width: 44, height: 44, background: 'rgba(255,255,255,0.7)', boxShadow: '0 1px 4px rgba(40,3,15,0.08)' }}
               >
                 {a.icon}
               </span>
@@ -112,7 +112,7 @@ export default function WelcomePage() {
           ))}
         </div>
 
-        <p className="text-[11px] font-light" style={{ color: 'var(--ink-muted)' }}>
+        <p className="text-[12px] font-light" style={{ color: 'var(--ink-muted)' }}>
           Private · Anonymous · No judgment.
         </p>
       </div>
