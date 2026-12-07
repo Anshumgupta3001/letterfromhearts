@@ -19,7 +19,9 @@ import ReportIssuePage from './pages/ReportIssuePage'
 import TherapistsPage from './pages/TherapistsPage'
 import AdminDashboardPage from './pages/AdminDashboardPage'
 import AuthPage from './pages/AuthPage'
-import LandingPage from './pages/LandingPage'
+import NewLandingPage from './pages/NewLandingPage'
+import SupportPage from './pages/SupportPage'
+import { HOME_PATH, supportPageFor } from './utils/supportRoutes'
 import { useState } from 'react'
 import OnboardingModal from './components/OnboardingModal'
 import { useApp } from './context/AppContext'
@@ -47,29 +49,28 @@ const AUTH_PATHS    = ['/signup', '/login']
 const WELCOME_PATH  = '/welcome'
 
 function PageRouter() {
-  const { currentPage, authUser, authLoading, pendingRoleSetup, googleAuthError, navigate } = useApp()
+  const { currentPage, authUser, authLoading, pendingRoleSetup, navigate } = useApp()
   const path = window.location.pathname
   const deepLink = parseDeepLink(path)
   const deepLinkHandled = useRef(false)
-  // Signed-out visitors see the landing page unless they're on /signup, /login,
-  // an invite link (?email=) or picked "Start writing" / "Log in" on the landing page.
-  const [authMode, setAuthMode] = useState(() => {
+  // Signed-out visitors get the login page; /signup or an invite link (?email=) opens sign-up.
+  // (There is no landing page at "/": the Shopify site runs at the root domain; the new landing page is /home.)
+  const [authMode] = useState(() => {
     if (path.startsWith('/signup') || new URLSearchParams(window.location.search).get('email')) return 'signup'
     if (path.startsWith('/login')) return 'login'
     return null
   })
-  const startAuth = mode => {
-    window.history.replaceState({}, '', mode === 'login' ? '/login' : '/signup')
-    setAuthMode(mode)
-  }
-  const backToLanding = () => {
-    window.history.replaceState({}, '', '/')
-    setAuthMode(null)
-  }
 
   // Admin bypass — no auth required, no URL rewriting
   const adminPaths = ['/admin-secret-dashboard', '/admin/dashboard']
   if (adminPaths.includes(path)) return <AdminDashboardPage />
+
+  // New landing page at /home: public, same for everyone
+  if (path.replace(/\/+$/, '') === HOME_PATH) return <NewLandingPage />
+
+  // Public support pages (privacy, terms, refund, contact): same for signed-in and signed-out visitors
+  const supportPage = supportPageFor(path)
+  if (supportPage) return <SupportPage page={supportPage} />
 
   if (authLoading) {
     return (
@@ -86,10 +87,7 @@ function PageRouter() {
       window.history.replaceState({}, '', `/login?redirect=${encodeURIComponent(path)}`)
       return <AuthPage initialMode="login" />
     }
-    if (authMode || googleAuthError) {
-      return <AuthPage key={authMode || 'login'} initialMode={authMode || 'login'} onBack={backToLanding} />
-    }
-    return <LandingPage onStart={startAuth} />
+    return <AuthPage key={authMode || 'login'} initialMode={authMode || 'login'} />
   }
 
   // ── Authenticated ──────────────────────────────────────────────────────────

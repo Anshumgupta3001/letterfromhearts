@@ -26,9 +26,9 @@ export default {
       },
       fontFamily: {
         playfair: ['Gambetta', 'Georgia', 'serif'],
-        lora: ['Gambetta', 'Georgia', 'serif'],
-        serif: ['Gambetta', 'Georgia', 'serif'],
-        sans: ['"General Sans"', 'system-ui', 'sans-serif'],
+        lora: ['Lora', 'Georgia', 'serif'],
+        serif: ['Lora', 'Gambetta', 'Georgia', 'serif'],
+        sans: ['"DM Sans"', '"General Sans"', 'system-ui', 'sans-serif'],
       },
       borderRadius: {
         pill: '8px',
