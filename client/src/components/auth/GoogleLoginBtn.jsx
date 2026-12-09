@@ -17,6 +17,15 @@ function GoogleIcon() {
   )
 }
 
+// Resolve the backend API root — works in dev (proxy via Vite) and in production
+// (VITE_API_URL points to https://my.letterfromheart.com/api).
+// Strip any trailing /api so we can append /api/auth/google ourselves.
+const API_ROOT = (() => {
+  const raw = import.meta.env.VITE_API_URL || ''
+  // VITE_API_URL ends with /api — we need the origin only
+  return raw ? raw.replace(/\/api\/?$/, '') : ''
+})()
+
 // mode: 'signup' | 'login'
 export default function GoogleLoginBtn({ mode = 'login' }) {
   const { googleAuthError, setGoogleAuthError } = useApp()
@@ -27,7 +36,9 @@ export default function GoogleLoginBtn({ mode = 'login' }) {
 
   function handleClick() {
     setGoogleAuthError('')
-    window.location.href = `/api/auth/google?mode=${mode}`
+    // Use absolute URL when API_ROOT is set (production), relative otherwise (dev with Vite proxy)
+    const base = API_ROOT || ''
+    window.location.href = `${base}/api/auth/google?mode=${mode}`
   }
 
   const label = mode === 'signup' ? 'Sign up with Google' : 'Continue with Google'
@@ -37,15 +48,15 @@ export default function GoogleLoginBtn({ mode = 'login' }) {
       <button
         type="button"
         onClick={handleClick}
-        className="w-full flex items-center justify-center gap-3 py-[11px] px-4 rounded-[10px] font-sans text-[13.5px] font-medium cursor-pointer transition-all duration-200 hover:-translate-y-px"
+        className="w-full flex items-center justify-center gap-3 px-4 rounded-[8px] font-sans text-[15px] font-medium cursor-pointer transition-all duration-200"
         style={{
-          background: '#fff',
-          border: '1px solid rgba(28,26,23,0.16)',
+          background: '#fff', height: 50,
+          border: '1px solid var(--rose)',
           color: 'var(--ink)',
-          boxShadow: '0 1px 4px rgba(28,26,23,0.08)',
+          boxShadow: '0 1px 4px rgba(40,3,15,0.08)',
         }}
-        onMouseEnter={e => { e.currentTarget.style.boxShadow = '0 4px 14px rgba(28,26,23,0.12)' }}
-        onMouseLeave={e => { e.currentTarget.style.boxShadow = '0 1px 4px rgba(28,26,23,0.08)' }}
+        onMouseEnter={e => { e.currentTarget.style.boxShadow = '0 4px 14px rgba(40,3,15,0.12)' }}
+        onMouseLeave={e => { e.currentTarget.style.boxShadow = '0 1px 4px rgba(40,3,15,0.08)' }}
       >
         <GoogleIcon />
         {label}
@@ -54,7 +65,7 @@ export default function GoogleLoginBtn({ mode = 'login' }) {
       {showError && (
         <div
           className="text-[12px] px-3 py-2 rounded-[8px] text-center font-sans"
-          style={{ background: 'rgba(196,99,58,0.07)', color: 'var(--tc)', border: '0.5px solid rgba(196,99,58,0.2)' }}
+          style={{ background: 'rgba(40,3,15,0.07)', color: 'var(--tc)', border: '0.5px solid rgba(40,3,15,0.2)' }}
         >
           {googleAuthError}
         </div>
